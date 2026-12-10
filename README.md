@@ -35,6 +35,12 @@ supabase/schema.sql     tablas y reglas de seguridad
 3. En la nueva: icono de persona arriba a la derecha → **Importar datos** → pegar → **Importar**.
 4. En el iPhone / iPad: Safari → Compartir → **Añadir a pantalla de inicio**.
 
+## Tiempo (AEMET)
+El widget del tiempo de la pantalla Hoy usa Open-Meteo hasta que esté activa la función de AEMET; entonces cambia solo a AEMET.
+1. Pide la clave gratuita en https://opendata.aemet.es/centrodedescargas/altaUsuario (llega por correo).
+2. Supabase → **Edge Functions → Secrets** → añade `AEMET_API_KEY` con la clave.
+3. Supabase → **Edge Functions → Deploy a new function → Via Editor** → nombre `tiempo` → pega `supabase/functions/tiempo/index.ts` → **Deploy**.
+
 ## Pendiente (siguientes fases)
 - **Calendario Isla**: función en Supabase que lee la dirección iCal secreta del calendario compartido (agenda del día y cumpleaños automáticos).
 - **Alexa**: botones de rutinas (vía Voice Monkey / webhooks), avisos por voz y "Alexa, dile a Isla que añada…" con una skill propia.
