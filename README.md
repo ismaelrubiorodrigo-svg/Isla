@@ -41,6 +41,15 @@ El widget del tiempo de la pantalla Hoy usa Open-Meteo hasta que esté activa la
 2. Supabase → **Edge Functions → Secrets** → añade `AEMET_API_KEY` con la clave.
 3. Supabase → **Edge Functions → Deploy a new function → Via Editor** → nombre `tiempo` → pega `supabase/functions/tiempo/index.ts` → **Deploy**.
 
+## Alexa (skill privada "casa isla")
+"Alexa, dile a casa isla que añada leche y pan" · "Alexa, pregunta a casa isla qué hay en la lista" · "Alexa, pregunta a casa isla qué comemos hoy".
+1. https://developer.amazon.com/alexa/console/ask (misma cuenta de Amazon que los Echo) → Create Skill: nombre *Isla*, idioma **Spanish (ES)**, tipo **Custom**, hosting **Provision your own** → plantilla **Start from scratch**.
+2. Build → **Interaction Model → JSON Editor** → pegar `alexa/modelo-interaccion.json` → **Save** → **Build skill**.
+3. Copiar el **Skill ID** (amzn1.ask.skill…) → Supabase → Edge Functions → Secrets → `ALEXA_SKILL_ID`.
+4. Supabase → Edge Functions → nueva función `alexa` con `supabase/functions/alexa/index.ts` → Deploy → en sus ajustes, **desactivar "Enforce JWT verification"**.
+5. Alexa console → **Endpoint** → HTTPS → `https://<proyecto>.supabase.co/functions/v1/alexa` → certificado: *wildcard certificate* → Save.
+6. Pestaña **Test** → activar **Development**. Funciona en los Echo de esa cuenta.
+
 ## Pendiente (siguientes fases)
 - **Calendario Isla**: función en Supabase que lee la dirección iCal secreta del calendario compartido (agenda del día y cumpleaños automáticos).
 - **Alexa**: botones de rutinas (vía Voice Monkey / webhooks), avisos por voz y "Alexa, dile a Isla que añada…" con una skill propia.

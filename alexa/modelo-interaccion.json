@@ -1,0 +1,57 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "casa isla",
+      "intents": [
+        { "name": "AMAZON.CancelIntent", "samples": [] },
+        { "name": "AMAZON.HelpIntent", "samples": [] },
+        { "name": "AMAZON.StopIntent", "samples": [] },
+        { "name": "AMAZON.NavigateHomeIntent", "samples": [] },
+        { "name": "AMAZON.FallbackIntent", "samples": [] },
+        {
+          "name": "AnadirCompraIntent",
+          "slots": [{ "name": "producto", "type": "AMAZON.SearchQuery" }],
+          "samples": [
+            "añade {producto}",
+            "añade {producto} a la lista",
+            "añade {producto} a la compra",
+            "añade {producto} a la lista de la compra",
+            "que añada {producto}",
+            "que añada {producto} a la lista",
+            "apunta {producto}",
+            "que apunte {producto}",
+            "apunta {producto} en la lista",
+            "pon {producto} en la lista",
+            "nos falta {producto}",
+            "falta {producto}"
+          ]
+        },
+        {
+          "name": "LeerCompraIntent",
+          "slots": [],
+          "samples": [
+            "qué hay en la lista",
+            "qué hay en la lista de la compra",
+            "qué tenemos que comprar",
+            "qué hay que comprar",
+            "lee la lista",
+            "dime la lista de la compra"
+          ]
+        },
+        {
+          "name": "MenuHoyIntent",
+          "slots": [],
+          "samples": [
+            "qué comemos hoy",
+            "qué cenamos hoy",
+            "qué hay de comer",
+            "qué hay de cena",
+            "cuál es el menú de hoy",
+            "qué toca hoy"
+          ]
+        }
+      ],
+      "types": []
+    }
+  }
+}
