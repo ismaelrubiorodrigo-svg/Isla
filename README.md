@@ -41,8 +41,8 @@ El widget del tiempo de la pantalla Hoy usa Open-Meteo hasta que esté activa la
 2. Supabase → **Edge Functions → Secrets** → añade `AEMET_API_KEY` con la clave.
 3. Supabase → **Edge Functions → Deploy a new function → Via Editor** → nombre `tiempo` → pega `supabase/functions/tiempo/index.ts` → **Deploy**.
 
-## Alexa (skill privada "casa isla")
-"Alexa, dile a casa isla que añada leche y pan" · "Alexa, pregunta a casa isla qué hay en la lista" · "Alexa, pregunta a casa isla qué comemos hoy".
+## Alexa (skill privada "nuestra isla")
+"Alexa, dile a nuestra isla que añada leche y pan" · "Alexa, pregunta a nuestra isla qué hay en la lista" · "Alexa, pregunta a nuestra isla qué comemos hoy".
 1. https://developer.amazon.com/alexa/console/ask (misma cuenta de Amazon que los Echo) → Create Skill: nombre *Isla*, idioma **Spanish (ES)**, tipo **Custom**, hosting **Provision your own** → plantilla **Start from scratch**.
 2. Build → **Interaction Model → JSON Editor** → pegar `alexa/modelo-interaccion.json` → **Save** → **Build skill**.
 3. Copiar el **Skill ID** (amzn1.ask.skill…) → Supabase → Edge Functions → Secrets → `ALEXA_SKILL_ID`.

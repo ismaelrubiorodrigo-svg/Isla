@@ -1,7 +1,7 @@
 {
   "interactionModel": {
     "languageModel": {
-      "invocationName": "casa isla",
+      "invocationName": "nuestra isla",
       "intents": [
         {
           "name": "AMAZON.CancelIntent",
