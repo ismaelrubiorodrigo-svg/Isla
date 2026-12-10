@@ -139,6 +139,12 @@ textarea.f{min-height:180px;line-height:1.5}
 .card h3{font-size:17px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .card h3 a,.card h3 button{font-weight:500;font-size:15px;letter-spacing:0;color:var(--green);text-decoration:none;background:none;border:0;min-height:36px;padding:0}
 .card.hero{background:var(--greenbg);color:#f4f2ec}.card.hero .mut{color:rgb(244 242 236 / .7)}.card.hero h3 a{color:#f4f2ec}
+.amb h3 button{background:none;border:0;color:var(--green);font:inherit;font-size:14px;font-weight:500;padding:0}
+.ambg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.ambb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:16px;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;font-weight:600;transition:transform .12s,background .2s}
+.ambb:active{transform:scale(.95)}.ambb.run{opacity:.55}.ambb.ok{background:var(--green);color:#f4f2ec}
+.escr{grid-template-columns:110px 1fr 1.3fr auto!important}
+@media(max-width:600px){.escr{grid-template-columns:1fr 1fr auto!important}.escr .ed{grid-column:1/3}}
 .hmac{display:flex;align-items:center;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid rgb(255 255 255 / .16)}
 .hmac svg{flex:none}.hmac .hk{fill:#f4f2ec;font-size:17px;font-weight:700}.hmac .hku{fill:rgb(244 242 236 / .65);font-size:9px}
 .hml{flex:1;display:grid;gap:5px;font-size:14px}.hml div{display:grid;grid-template-columns:10px 1fr auto 40px;align-items:center;gap:8px}
@@ -445,6 +451,22 @@ function setHab(v){if(!S.habOk)return;const d=new Date(),k=String(d.getDate()),d
 function faceSvg(pct){const c=pct>=90?'var(--green)':pct>=70?'#c9a046':'#c47a5a';
   const mouth=pct>=90?'M13 23q7 7 14 0':pct>=70?'M13.5 25h13':'M13 27q7-7 14 0';
   return `<svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="${c}" stroke-width="2.4"/><circle cx="14.5" cy="16" r="2" fill="${c}"/><circle cx="25.5" cy="16" r="2" fill="${c}"/><path d="${mouth}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></svg>`}
+const ESC_IC={luz:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',peli:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',cena:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-1.7 1-2.5 3-2.5 6s1 3.5 2.5 3.5V21"/>',relax:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',lectura:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>',fiesta:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',dormir:'<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M7 10V7h4v3"/>',apagar:'<path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/>'};
+const ESC_NOM={luz:'Luz',peli:'Peli',cena:'Cena',relax:'Relax',lectura:'Lectura',fiesta:'Fiesta',dormir:'Dormir',apagar:'Apagar'};
+const escIc=k=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ESC_IC[k]||ESC_IC.luz}</svg>`;
+function escCard(){const l=S.esc||[];
+  return `<section class="card amb"><h3>Ambiente <button data-a="escs">${l.length?'Editar':'Configurar'}</button></h3>${l.length?`<div class="ambg">${l.map(e=>`<button class="ambb${S.escOn===e.id?' run':''}${S.escOk===e.id?' ok':''}" data-a="escgo" data-id="${esc(e.id)}">${escIc(e.icono)}<span>${esc(e.nombre)}</span></button>`).join('')}</div>`:'<p class="mut sm" style="margin:4px 0 0">Añade botones para lanzar escenas de luces de Alexa desde aquí.</p>'}${S.escMsg?`<p class="err" style="margin:8px 0 0">${esc(S.escMsg)}</p>`:''}</section>`}
+async function escGo(id){if(S.escOn)return;S.escOn=id;S.escMsg='';render();
+  try{const {data,error}=await window.islaSB.functions.invoke('escena',{body:{id}});if(error||!data||!data.ok){let m='';try{m=(await error.context.json()).error}catch(e){}throw new Error(m||(data&&data.error)||'error')}S.escOk=id;setTimeout(()=>{S.escOk='';if(S.view==='hoy')render()},1600)}
+  catch(e){S.escMsg='No se pudo lanzar la escena: '+e.message}S.escOn='';render()}
+function escRow(e){return `<div class="er escr"><select class="f ei" aria-label="Icono">${Object.keys(ESC_IC).map(k=>`<option value="${k}"${e.icono===k?' selected':''}>${ESC_NOM[k]}</option>`).join('')}</select><input class="f en" placeholder="Nombre (p. ej. Peli)" value="${esc(e.nombre||'')}"><input class="f ed" placeholder="ID del Routine Trigger" value="${esc(e.device||'')}"><input type="hidden" class="eid" value="${esc(e.id||'')}"><button type="button" class="btn ico ghost" data-a="escrm" aria-label="Quitar">✕</button></div>`}
+function openEscenas(){S.sheet={mode:'esc'};const l=(S.esc&&S.esc.length)?S.esc:[{icono:'peli',nombre:'Peli'},{icono:'cena',nombre:'Cena'},{icono:'relax',nombre:'Relax'},{icono:'apagar',nombre:'Apagar'}];
+  show(`<form id="escf"><div class="ph"><button type="button" class="btn ico" data-a="close" aria-label="Cancelar">✕</button><button class="btn co">Guardar</button></div>
+  <h2>Ambiente</h2><p class="mut">Cada botón lanza una rutina de Alexa. Crea en Voice Monkey un <b>Routine Trigger</b> por escena, úsalo como disparador de la rutina en la app Alexa y pega aquí su ID.</p>
+  <div id="escl">${l.map(escRow).join('')}</div><button type="button" class="btn ghost" data-a="escadd">+ Escena</button><div id="esc-err" class="err"></div></form>`)}
+function saveEscenas(){const rows=[...document.querySelectorAll('#escl .escr')];const lista=rows.map((r,i)=>({id:r.querySelector('.eid').value||('e'+Date.now().toString(36)+i),icono:r.querySelector('.ei').value,nombre:r.querySelector('.en').value.trim(),device:r.querySelector('.ed').value.trim()})).filter(e=>e.nombre);
+  if(lista.some(e=>!e.device)){$('#esc-err').textContent='Falta el ID del Routine Trigger en alguna escena.';return}
+  S.esc=lista;closeSheet();render();w(()=>db.doc('config/escenas').set({lista}))}
 function habCard(){
   const now=new Date(),today=now.getDate(),dias=(S.hab&&S.hab.dias)||{},v=dias[String(today)];
   const reg=Object.values(dias),si=reg.filter(x=>x===true).length,n=reg.length,pct=n?Math.round(si/n*100):null;
@@ -478,6 +500,7 @@ function vHoy(){
   const ext=((S.compra&&S.compra.extras)||[]).filter(x=>!x.ok);
   h+=`<section class="card qa"><h3>Falta en casa <a href="#compra">Compra ›</a></h3><form id="qaf"><input class="f" id="qa" placeholder="Leche, papel de cocina…" autocomplete="off" aria-label="Añadir a la lista de la compra"><button class="btn co">Añadir</button></form>
   ${S.qaMsg?`<p class="mut sm" style="margin:8px 0 0">${esc(S.qaMsg)}</p>`:''}${ext.length?`<ul>${ext.slice(-8).map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul>`:'<p class="mut sm" style="margin:8px 0 0">Escribe lo que haga falta y se añade a la lista de esta semana. Puedes separar varias cosas con comas.</p>'}</section>`;
+  h+=escCard();
   const ins=taskInst(S.week);
   const tcol=p=>{const m=forPerson(ins,p).filter(i=>i.dk===td||(!S.hechas[i.key]&&(!i.dk||dIdx(i.dk)<dIdx(td))));return `<div><div class="who" style="margin-bottom:4px">${av(p)}${PN[p]}</div>${m.length?m.map(i=>tkRow(i,p)).join(''):'<p class="mut sm">Nada pendiente para hoy.</p>'}</div>`};
   h+=`</div><div class="dcol"><section class="card tasks"><h3>Tareas de hoy <a href="#tareas">Semana ›</a></h3>${Object.keys(S.tar).length?`<div class="cols">${(S.yo?[S.yo]:['isma','carla']).map(tcol).join('')}</div><p class="mut sm" style="margin:10px 0 0">Incluye lo que quedó pendiente de días anteriores y las tareas sin día fijo.</p>`:'<p class="mut">Aún no hay tareas. <a href="#tareas">Créalas aquí</a>.</p>'}</section>`;
@@ -701,6 +724,10 @@ document.addEventListener('click',e=>{
   if(a==='wk'){const dd=+b.dataset.d;const x=dd?parseYmd(S.week):monday(new Date());x.setDate(x.getDate()+dd);S.week=ymd(x);subWeek();render()}
   else if(a==='det')openDetail(b.dataset.id);
   else if(a==='close')closeSheet();
+  else if(a==='escs')openEscenas();
+  else if(a==='escgo')escGo(b.dataset.id);
+  else if(a==='escadd')$('#escl').insertAdjacentHTML('beforeend',escRow({icono:'luz'}));
+  else if(a==='escrm')b.closest('.escr').remove();
   else if(a==='edr')openEdit(b.dataset.id);
   else if(a==='new')openEdit(null);
   else if(a==='newi')openIng(null);
@@ -744,7 +771,7 @@ document.addEventListener('input',e=>{const t=e.target;
   else if(t.id==='iq'){S.iq=t.value;const p=t.selectionStart;render();const n=$('#iq');n.focus();n.setSelectionRange(p,p)}
   else if(t.classList.contains('ru')||t.classList.contains('rn')){const row=t.closest('.er');const u=row.querySelector('.ru').value.trim().toLowerCase();const cv=row.querySelector('.cv');cv.hidden=!u||['g','ml','kg','l','al gusto'].includes(u);row.querySelector('.cu').textContent=u;const ing=Object.values(S.ing).find(i=>norm(i.nombre)===norm(row.querySelector('.rn').value));const inp=row.querySelector('.rc2');if(ing&&ing.unidades&&ing.unidades[u])inp.value=fq(ing.unidades[u]);}
 });
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='rf')saveRecipe();else if(e.target.id==='tf')saveTarea();else if(e.target.id==='qaf'){const its=$('#qa').value.split(',').map(s=>s.trim()).filter(Boolean);if(!its.length)return;if(!S.compraOk){S.qaMsg='Un momento, cargando la lista…';render();return}const c=clone(S.compra||{});c.marcados=c.marcados||{};c.extras=(c.extras||[]).concat(its.map(t=>({t,ok:false})));S.qaMsg='Añadido: '+its.join(', ');setCompra(c);const q=$('#qa');if(q){q.value='';q.focus()};clearTimeout(S.qaT);S.qaT=setTimeout(()=>{S.qaMsg='';if(S.view==='hoy'&&document.activeElement?.id!=='qa')render()},3000)}else if(e.target.id==='cf')saveCum();else if(e.target.id==='if')saveIng();else if(e.target.id==='xf'){const v=$('#xt').value.trim();if(!v)return;const c=clone(S.compra||{});c.extras=(c.extras||[]).concat({t:v,ok:false});c.marcados=c.marcados||{};setCompra(c)}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='rf')saveRecipe();else if(e.target.id==='tf')saveTarea();else if(e.target.id==='qaf'){const its=$('#qa').value.split(',').map(s=>s.trim()).filter(Boolean);if(!its.length)return;if(!S.compraOk){S.qaMsg='Un momento, cargando la lista…';render();return}const c=clone(S.compra||{});c.marcados=c.marcados||{};c.extras=(c.extras||[]).concat(its.map(t=>({t,ok:false})));S.qaMsg='Añadido: '+its.join(', ');setCompra(c);const q=$('#qa');if(q){q.value='';q.focus()};clearTimeout(S.qaT);S.qaT=setTimeout(()=>{S.qaMsg='';if(S.view==='hoy'&&document.activeElement?.id!=='qa')render()},3000)}else if(e.target.id==='cf')saveCum();else if(e.target.id==='escf')saveEscenas();else if(e.target.id==='if')saveIng();else if(e.target.id==='xf'){const v=$('#xt').value.trim();if(!v)return;const c=clone(S.compra||{});c.extras=(c.extras||[]).concat({t:v,ok:false});c.marcados=c.marcados||{};setCompra(c)}});
 function route(){const h=location.hash.slice(1);S.view=['hoy','menu','recetas','compra','tareas','despensa'].includes(h)?h:'hoy';if(S.view==='hoy'&&S.week!==curWeek()){S.week=curWeek();subWeek()}render();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -768,6 +795,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view===
   db.collection('recetas').onSnapshot(q=>{clearTimeout(t);const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.rec=o;S.gotRec=true;status('Sincronizado');render()},()=>status('Error al leer recetas'));
   db.collection('tareas').onSnapshot(q=>{const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.tar=o;S.gotTar=true;if(!S.sheet||S.sheet.mode!=='tar')render()},()=>status('Error al leer tareas'));
   db.collection('cumples').onSnapshot(q=>{const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.cum=o;S.gotCum=!q.metadata||!q.metadata.fromCache||q.docs.length>0;render();autoSync()},()=>status('Error al leer cumpleaños'));
+  db.doc('config/escenas').onSnapshot(s=>{S.esc=(s.exists&&s.data().lista)||[];if(!S.sheet||S.sheet.mode!=='esc')render()},()=>{});
   db.doc('config/cumples').onSnapshot(s=>{S.ign=(s.exists&&s.data().ignorados)||[];S.ignOk=true;autoSync()},()=>{});
   subWeek();
   subAgenda();

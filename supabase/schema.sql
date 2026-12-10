@@ -58,3 +58,4 @@ exception when duplicate_object then null; end $$;
 -- Edge functions (Alexa) usan service_role: necesita permisos explícitos en proyectos nuevos
 grant usage on schema public to service_role;
 grant select, insert, update, delete on public.docs to service_role;
+grant select on public.miembros to service_role;

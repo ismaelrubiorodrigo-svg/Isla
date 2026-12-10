@@ -54,3 +54,11 @@ El widget del tiempo de la pantalla Hoy usa Open-Meteo hasta que esté activa la
 - **Calendario Isla**: función en Supabase que lee la dirección iCal secreta del calendario compartido (agenda del día y cumpleaños automáticos).
 - **Alexa**: botones de rutinas (vía Voice Monkey / webhooks), avisos por voz y "Alexa, dile a Isla que añada…" con una skill propia.
 - Tareas recurrentes con avisos, fotos de recetas, modo "qué cocino con lo que tengo".
+
+## Botones de Ambiente (Alexa + Voice Monkey)
+1. App Alexa → activar la skill **Voice Monkey**. Entrar en app.voicemonkey.io con la cuenta de Amazon.
+2. En Voice Monkey → **Routine Triggers** → crear uno por escena (p. ej. `isla-peli`). Copiar su ID.
+3. App Alexa → Rutinas → + → *Cuando ocurra*: Dispositivo inteligente → el trigger de Voice Monkey → *Alexa hará*: las luces.
+4. Voice Monkey → API → copiar el token. Supabase → Edge Functions → Secrets → `VOICEMONKEY_TOKEN`.
+5. Desplegar la función `escena` (supabase/functions/escena) con verificación JWT activada.
+6. ISLA → Hoy → Ambiente → Configurar: nombre, icono e ID de cada trigger.
