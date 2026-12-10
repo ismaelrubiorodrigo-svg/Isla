@@ -54,3 +54,7 @@ grant execute on function public.es_miembro() to authenticated;
 do $$ begin
   alter publication supabase_realtime add table public.docs;
 exception when duplicate_object then null; end $$;
+
+-- Edge functions (Alexa) usan service_role: necesita permisos explícitos en proyectos nuevos
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.docs to service_role;
