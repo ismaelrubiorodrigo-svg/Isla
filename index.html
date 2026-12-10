@@ -131,8 +131,8 @@ textarea.f{min-height:180px;line-height:1.5}
 .hello h2{font-size:clamp(30px,6vw,40px)}
 .hello p{margin:4px 0 0;color:var(--mut);font-size:17px}
 .dash{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
-@media(min-width:820px){.dash{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.dash .wide{grid-column:auto}}
-@media(min-width:820px){.dash>.hero{grid-column:1;grid-row:1}.dash>.qa{grid-column:1;grid-row:2}.dash>.tasks{grid-column:2;grid-row:1/span 2}}
+.dcol{display:grid;gap:12px;align-content:start;min-width:0}
+@media(min-width:820px){.dash{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.dcol3{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .qa form{display:flex;gap:8px}.qa ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.qa li{background:var(--fill);border-radius:999px;padding:5px 12px;font-size:14px}
 .dash .cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .card{background:var(--card);border-radius:18px;padding:18px}
@@ -229,7 +229,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:var(--hover)}
   body nav a{min-height:66px;font-size:11.5px;width:100%}
   .wrap{max-width:1320px}
   .dash{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
-  .dash>.hero{grid-column:1;grid-row:1}.dash>.qa{grid-column:1;grid-row:2}.dash>.tasks{grid-column:2;grid-row:1/span 2}.dash>.bdc{grid-column:3;grid-row:1}.dash>.wk{grid-column:3;grid-row:2}
+  .dcol3{grid-column:auto;grid-template-columns:minmax(0,1fr)}
   .dash .cols{grid-template-columns:minmax(0,1fr)}
   .week{grid-template-columns:repeat(2,minmax(0,1fr))}
   .day{grid-template-columns:minmax(0,1fr)}.dname{display:flex;gap:8px;align-items:baseline}.dname small{margin:0}
@@ -432,23 +432,23 @@ function vHoy(){
   const day=dias()[td]||{};let kc=0,any=false;
   const meals=MEALS.map(([mk,ml])=>{const its=day[mk]||[];its.forEach(it=>{const r=S.rec[it.r];if(r){any=true;kc+=macros(r).per.kcal*(it.n||COM)/COM}});
     return `<div class="hm"><b>${ml}</b><div>${its.length?its.map(it=>`<button data-a="det" data-id="${esc(it.r)}">${esc(S.rec[it.r]?.nombre||'(receta borrada)')}</button>`).join('<br>'):'<span class="mut">Sin planificar</span>'}</div></div>`}).join('');
-  h+=`<div class="dash"><section class="card hero"><h3>Hoy se come <a href="#menu">Menú ›</a></h3>${meals}${any?`<p class="mut sm" style="margin:10px 0 0">≈ ${fmt(kc,0)} kcal por persona</p>`:''}</section>`;
+  h+=`<div class="dash"><div class="dcol"><section class="card hero"><h3>Hoy se come <a href="#menu">Menú ›</a></h3>${meals}${any?`<p class="mut sm" style="margin:10px 0 0">≈ ${fmt(kc,0)} kcal por persona</p>`:''}</section>`;
   const ext=((S.compra&&S.compra.extras)||[]).filter(x=>!x.ok);
   h+=`<section class="card qa"><h3>Falta en casa <a href="#compra">Compra ›</a></h3><form id="qaf"><input class="f" id="qa" placeholder="Leche, papel de cocina…" autocomplete="off" aria-label="Añadir a la lista de la compra"><button class="btn co">Añadir</button></form>
   ${S.qaMsg?`<p class="mut sm" style="margin:8px 0 0">${esc(S.qaMsg)}</p>`:''}${ext.length?`<ul>${ext.slice(-8).map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul>`:'<p class="mut sm" style="margin:8px 0 0">Escribe lo que haga falta y se añade a la lista de esta semana. Puedes separar varias cosas con comas.</p>'}</section>`;
   const ins=taskInst(S.week);
   const tcol=p=>{const m=forPerson(ins,p).filter(i=>i.dk===td||(!S.hechas[i.key]&&(!i.dk||dIdx(i.dk)<dIdx(td))));return `<div><div class="who" style="margin-bottom:4px">${av(p)}${PN[p]}</div>${m.length?m.map(i=>tkRow(i,p)).join(''):'<p class="mut sm">Nada pendiente para hoy.</p>'}</div>`};
-  h+=`<section class="card tasks"><h3>Tareas de hoy <a href="#tareas">Semana ›</a></h3>${Object.keys(S.tar).length?`<div class="cols">${(S.yo?[S.yo]:['isma','carla']).map(tcol).join('')}</div><p class="mut sm" style="margin:10px 0 0">Incluye lo que quedó pendiente de días anteriores y las tareas sin día fijo.</p>`:'<p class="mut">Aún no hay tareas. <a href="#tareas">Créalas aquí</a>.</p>'}</section>`;
+  h+=`</div><div class="dcol"><section class="card tasks"><h3>Tareas de hoy <a href="#tareas">Semana ›</a></h3>${Object.keys(S.tar).length?`<div class="cols">${(S.yo?[S.yo]:['isma','carla']).map(tcol).join('')}</div><p class="mut sm" style="margin:10px 0 0">Incluye lo que quedó pendiente de días anteriores y las tareas sin día fijo.</p>`:'<p class="mut">Aún no hay tareas. <a href="#tareas">Créalas aquí</a>.</p>'}</section>`;
   const bs=bdays(),hoyB=bs.filter(b=>b.days===0),prox=bs.filter(b=>b.days>0).slice(0,hoyB.length?3:4);
   const ag=S.agenda,nowMs=Date.now(),evs=(ag&&ag.eventos)||[];
   const evRow=e=>{const past=e.finMs&&e.finMs<nowMs;return `<div class="ev${past?' past':''}"><span class="evh">${e.todo?'Todo el día':esc(e.h)+(e.fin?`<small>${esc(e.fin)}</small>`:'')}</span><span><span class="evt">${esc(e.t)}</span>${e.lugar?`<span class="mut sm evl">${esc(e.lugar)}</span>`:''}</span></div>`};
-  h+=`<section class="card bdc"><h3>Agenda de hoy${S.agOk&&ag&&ag.actualizado?`<span class="mut sm" style="font-weight:400">${esc(new Date(ag.actualizado).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}))}</span>`:''}</h3>
+  h+=`</div><div class="dcol dcol3"><section class="card bdc"><h3>Agenda de hoy${S.agOk&&ag&&ag.actualizado?`<span class="mut sm" style="font-weight:400">${esc(new Date(ag.actualizado).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}))}</span>`:''}</h3>
   ${!S.agOk?'<p class="mut sm">Cargando…</p>':evs.length?evs.map(evRow).join(''):`<p class="mut" style="margin:4px 0 8px">${ag?'Nada en el calendario hoy.':'El calendario Isla se conectará en el siguiente paso.'}</p>`}
   ${hoyB.map(b=>`<div class="bd today"><span>Cumple ${esc(b.c.nombre)}${b.age?' ('+b.age+')':''}</span><span>¡Hoy!</span></div>`).join('')}
   <h3 style="margin-top:16px;font-size:15px">Próximos cumpleaños <button data-a="cums">Gestionar</button></h3>${prox.map(b=>`<div class="bd"><span>${esc(b.c.nombre)}${b.age?` <span class="mut sm">(${b.age})</span>`:''}</span><span class="mut" style="white-space:nowrap">${b.days===1?'Mañana':esc(b.d.getDate()+' '+MESES[b.d.getMonth()].slice(0,3))+' · en '+b.days+' días'}</span></div>`).join('')}${!prox.length?`<p class="mut sm">${bs.length?'No hay más cumpleaños guardados.':'Añade los cumpleaños de familia y amigos.'}</p>`:''}</section>`;
   const prog=p=>{const m=forPerson(ins,p),d=m.filter(i=>S.hechas[i.key]).length;return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="who" style="font-size:15px">${av(p)}${PN[p]}</span><b>${d}/${m.length}</b></div><div class="prog"><i style="width:${m.length?d/m.length*100:0}%"></i></div></div>`};
   let pend='–';if(S.compraOk){const sh=shopping(),mk=(S.compra&&S.compra.marcados)||{};pend=Object.keys(sh).filter(k=>!mk[k]).length+((S.compra&&S.compra.extras)||[]).filter(x=>!x.ok).length}
-  h+=`<section class="card wk"><h3>La semana <a href="#tareas">Tareas ›</a></h3>${prog('isma')}${prog('carla')}<div style="display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:14px"><div><div class="stat">${pend}</div><span class="mut sm">pendientes en la compra</span></div><a class="btn" href="#compra" style="display:inline-grid;place-items:center;text-decoration:none">Ver compra</a></div></section></div>`;
+  h+=`<section class="card wk"><h3>La semana <a href="#tareas">Tareas ›</a></h3>${prog('isma')}${prog('carla')}<div style="display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:14px"><div><div class="stat">${pend}</div><span class="mut sm">pendientes en la compra</span></div><a class="btn" href="#compra" style="display:inline-grid;place-items:center;text-decoration:none">Ver compra</a></div></section></div></div>`;
   return h;
 }
 function vTareas(){
