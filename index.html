@@ -142,11 +142,11 @@ textarea.f{min-height:180px;line-height:1.5}
 .amb h3 button{background:none;border:0;color:var(--green);font:inherit;font-size:14px;font-weight:500;padding:0}
 .ambg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
 .ambb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:16px;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;font-weight:600;transition:transform .12s,background .2s}
-.ambb:active{transform:scale(.95)}.ambb.act{background:var(--green);color:#f4f2ec}.ambb.run{opacity:.55}.ambb.ok{background:var(--green);color:#f4f2ec}
-.escr{grid-template-columns:28px 100px 1fr 1fr 1fr auto!important;align-items:center!important}
+.ambb:active{transform:scale(.95)}.ambb.run{opacity:.55}.ambb.ok{background:var(--green);color:#f4f2ec}
+.escr{grid-template-columns:28px 110px 1fr 1.3fr auto!important;align-items:center!important}
 .escr .eh{display:flex;align-items:center;justify-content:center;height:44px;color:var(--mut);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .escr.drag{opacity:.75;background:var(--fill);border-radius:12px}
-@media(max-width:700px){.escr{grid-template-columns:28px 1fr 1fr auto!important;padding-bottom:6px;border-bottom:1px solid var(--line)}.escr .eh{grid-row:span 3}.escr .ed,.escr .eo{grid-column:2/4}}
+@media(max-width:600px){.escr{grid-template-columns:28px 1fr 1fr auto!important;padding-bottom:6px;border-bottom:1px solid var(--line)}.escr .eh{grid-row:span 2}.escr .ed{grid-column:2/4}}
 .hmac{display:flex;align-items:center;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid rgb(255 255 255 / .16)}
 .hmac svg{flex:none}.hmac .hk{fill:#f4f2ec;font-size:17px;font-weight:700}.hmac .hku{fill:rgb(244 242 236 / .65);font-size:9px}
 .hml{flex:1;display:grid;gap:5px;font-size:14px}.hml div{display:grid;grid-template-columns:10px 1fr auto 40px;align-items:center;gap:8px}
@@ -457,19 +457,16 @@ const ESC_IC={luz:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1
 const ESC_NOM={luz:'Luz',peli:'Peli',cena:'Cena',relax:'Relax',lectura:'Lectura',fiesta:'Fiesta',dormir:'Dormir',apagar:'Apagar'};
 const escIc=k=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ESC_IC[k]||ESC_IC.luz}</svg>`;
 function escCard(){const l=S.esc||[];
-  return `<section class="card amb"><h3>Ambiente <button data-a="escs">${l.length?'Editar':'Configurar'}</button></h3>${l.length?`<div class="ambg">${l.map(e=>`<button class="ambb${S.escOn===e.id?' run':''}${S.escOk===e.id?' ok':''}${S.escAct===e.id?' act':''}" data-a="escgo" data-id="${esc(e.id)}" aria-pressed="${S.escAct===e.id}">${escIc(e.icono)}<span>${esc(e.nombre)}</span></button>`).join('')}</div>`:'<p class="mut sm" style="margin:4px 0 0">Añade botones para lanzar escenas de luces de Alexa desde aquí.</p>'}${S.escMsg?`<p class="err" style="margin:8px 0 0">${esc(S.escMsg)}</p>`:''}</section>`}
-async function escGo(id){if(S.escOn)return;const e=(S.esc||[]).find(x=>x.id===id);if(!e)return;
-  const apagar=S.escAct===id&&!!e.deviceOff;S.escOn=id;S.escMsg='';render();
-  try{const {data,error}=await window.islaSB.functions.invoke('escena',{body:{id,accion:apagar?'off':'on'}});if(error||!data||!data.ok){let m='';try{m=(await error.context.json()).error}catch(_){}throw new Error(m||(data&&data.error)||'error')}
-    const act=apagar?'':(e.deviceOff?id:'');S.escAct=act;w(()=>db.doc('estado/ambiente').set({activa:act,por:S.yo||'',t:Date.now()}));
-    S.escOk=id;setTimeout(()=>{S.escOk='';if(S.view==='hoy')render()},1600)}
-  catch(err){S.escMsg='No se pudo lanzar la escena: '+err.message}S.escOn='';render()}
-function escRow(e){return `<div class="er escr"><span class="eh" aria-label="Arrastrar para ordenar" title="Arrastrar para ordenar"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span><select class="f ei" aria-label="Icono">${Object.keys(ESC_IC).map(k=>`<option value="${k}"${e.icono===k?' selected':''}>${ESC_NOM[k]}</option>`).join('')}</select><input class="f en" placeholder="Nombre (p. ej. Peli)" value="${esc(e.nombre||'')}"><input class="f ed" placeholder="ID trigger encender" value="${esc(e.device||'')}"><input class="f eo" placeholder="ID trigger apagar (opcional)" value="${esc(e.deviceOff||'')}"><input type="hidden" class="eid" value="${esc(e.id||'')}"><button type="button" class="btn ico ghost" data-a="escrm" aria-label="Quitar">✕</button></div>`}
+  return `<section class="card amb"><h3>Ambiente <button data-a="escs">${l.length?'Editar':'Configurar'}</button></h3>${l.length?`<div class="ambg">${l.map(e=>`<button class="ambb${S.escOn===e.id?' run':''}${S.escOk===e.id?' ok':''}" data-a="escgo" data-id="${esc(e.id)}">${escIc(e.icono)}<span>${esc(e.nombre)}</span></button>`).join('')}</div>`:'<p class="mut sm" style="margin:4px 0 0">Añade botones para lanzar escenas de luces de Alexa desde aquí.</p>'}${S.escMsg?`<p class="err" style="margin:8px 0 0">${esc(S.escMsg)}</p>`:''}</section>`}
+async function escGo(id){if(S.escOn)return;S.escOn=id;S.escMsg='';render();
+  try{const {data,error}=await window.islaSB.functions.invoke('escena',{body:{id}});if(error||!data||!data.ok){let m='';try{m=(await error.context.json()).error}catch(e){}throw new Error(m||(data&&data.error)||'error')}S.escOk=id;setTimeout(()=>{S.escOk='';if(S.view==='hoy')render()},1600)}
+  catch(e){S.escMsg='No se pudo lanzar la escena: '+e.message}S.escOn='';render()}
+function escRow(e){return `<div class="er escr"><span class="eh" aria-label="Arrastrar para ordenar" title="Arrastrar para ordenar"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span><select class="f ei" aria-label="Icono">${Object.keys(ESC_IC).map(k=>`<option value="${k}"${e.icono===k?' selected':''}>${ESC_NOM[k]}</option>`).join('')}</select><input class="f en" placeholder="Nombre (p. ej. Peli)" value="${esc(e.nombre||'')}"><input class="f ed" placeholder="ID del Routine Trigger" value="${esc(e.device||'')}"><input type="hidden" class="eid" value="${esc(e.id||'')}"><button type="button" class="btn ico ghost" data-a="escrm" aria-label="Quitar">✕</button></div>`}
 function openEscenas(){S.sheet={mode:'esc'};const l=(S.esc&&S.esc.length)?S.esc:[{icono:'peli',nombre:'Peli'},{icono:'cena',nombre:'Cena'},{icono:'relax',nombre:'Relax'},{icono:'apagar',nombre:'Apagar'}];
   show(`<form id="escf"><div class="ph"><button type="button" class="btn ico" data-a="close" aria-label="Cancelar">✕</button><button class="btn co">Guardar</button></div>
-  <h2>Ambiente</h2><p class="mut">Arrastra desde <b>⋮⋮</b> para ordenar los botones. Cada botón lanza una rutina de Alexa. Crea en Voice Monkey un <b>Routine Trigger</b> por escena, úsalo como disparador de la rutina en la app Alexa y pega aquí su ID. Si añades también el ID de una rutina que apague esos equipos, el botón funcionará como interruptor: un toque enciende y otro apaga.</p>
+  <h2>Ambiente</h2><p class="mut">Arrastra desde <b>⋮⋮</b> para ordenar los botones. Cada botón lanza una rutina de Alexa. Crea en Voice Monkey un <b>Routine Trigger</b> por escena, úsalo como disparador de la rutina en la app Alexa y pega aquí su ID.</p>
   <div id="escl">${l.map(escRow).join('')}</div><button type="button" class="btn ghost" data-a="escadd">+ Escena</button><div id="esc-err" class="err"></div></form>`)}
-function saveEscenas(){const rows=[...document.querySelectorAll('#escl .escr')];const lista=rows.map((r,i)=>({id:r.querySelector('.eid').value||('e'+Date.now().toString(36)+i),icono:r.querySelector('.ei').value,nombre:r.querySelector('.en').value.trim(),device:r.querySelector('.ed').value.trim(),deviceOff:r.querySelector('.eo').value.trim()})).filter(e=>e.nombre);
+function saveEscenas(){const rows=[...document.querySelectorAll('#escl .escr')];const lista=rows.map((r,i)=>({id:r.querySelector('.eid').value||('e'+Date.now().toString(36)+i),icono:r.querySelector('.ei').value,nombre:r.querySelector('.en').value.trim(),device:r.querySelector('.ed').value.trim()})).filter(e=>e.nombre);
   if(lista.some(e=>!e.device)){$('#esc-err').textContent='Falta el ID del Routine Trigger en alguna escena.';return}
   S.esc=lista;closeSheet();render();w(()=>db.doc('config/escenas').set({lista}))}
 function habCard(){
@@ -809,7 +806,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view===
   db.collection('recetas').onSnapshot(q=>{clearTimeout(t);const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.rec=o;S.gotRec=true;status('Sincronizado');render()},()=>status('Error al leer recetas'));
   db.collection('tareas').onSnapshot(q=>{const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.tar=o;S.gotTar=true;if(!S.sheet||S.sheet.mode!=='tar')render()},()=>status('Error al leer tareas'));
   db.collection('cumples').onSnapshot(q=>{const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.cum=o;S.gotCum=!q.metadata||!q.metadata.fromCache||q.docs.length>0;render();autoSync()},()=>status('Error al leer cumpleaños'));
-  db.doc('estado/ambiente').onSnapshot(s=>{S.escAct=(s.exists&&s.data().activa)||'';if(S.view==='hoy'&&!S.sheet)render()},()=>{});
   db.doc('config/escenas').onSnapshot(s=>{S.esc=(s.exists&&s.data().lista)||[];if(!S.sheet||S.sheet.mode!=='esc')render()},()=>{});
   db.doc('config/cumples').onSnapshot(s=>{S.ign=(s.exists&&s.data().ignorados)||[];S.ignOk=true;autoSync()},()=>{});
   subWeek();
