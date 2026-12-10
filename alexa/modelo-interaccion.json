@@ -3,27 +3,57 @@
     "languageModel": {
       "invocationName": "casa isla",
       "intents": [
-        { "name": "AMAZON.CancelIntent", "samples": [] },
-        { "name": "AMAZON.HelpIntent", "samples": [] },
-        { "name": "AMAZON.StopIntent", "samples": [] },
-        { "name": "AMAZON.NavigateHomeIntent", "samples": [] },
-        { "name": "AMAZON.FallbackIntent", "samples": [] },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
         {
           "name": "AnadirCompraIntent",
-          "slots": [{ "name": "producto", "type": "AMAZON.SearchQuery" }],
+          "slots": [
+            {
+              "name": "producto",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
           "samples": [
             "añade {producto}",
+            "añada {producto}",
+            "añadir {producto}",
             "añade {producto} a la lista",
+            "añada {producto} a la lista",
             "añade {producto} a la compra",
+            "añada {producto} a la compra",
             "añade {producto} a la lista de la compra",
+            "añada {producto} a la lista de la compra",
             "que añada {producto}",
-            "que añada {producto} a la lista",
             "apunta {producto}",
+            "apunte {producto}",
             "que apunte {producto}",
             "apunta {producto} en la lista",
+            "apunte {producto} en la lista",
             "pon {producto} en la lista",
+            "ponga {producto} en la lista",
+            "mete {producto} en la lista",
+            "meta {producto} en la lista",
             "nos falta {producto}",
-            "falta {producto}"
+            "falta {producto}",
+            "hay que comprar {producto}"
           ]
         },
         {
@@ -35,7 +65,11 @@
             "qué tenemos que comprar",
             "qué hay que comprar",
             "lee la lista",
-            "dime la lista de la compra"
+            "dime la lista de la compra",
+            "me diga la lista",
+            "me lea la lista",
+            "lea la lista",
+            "diga qué hay en la lista"
           ]
         },
         {
@@ -47,11 +81,19 @@
             "qué hay de comer",
             "qué hay de cena",
             "cuál es el menú de hoy",
-            "qué toca hoy"
+            "qué toca hoy",
+            "me diga qué comemos hoy",
+            "me diga el menú de hoy",
+            "diga qué comemos hoy"
           ]
         }
       ],
-      "types": []
+      "types": [],
+      "modelConfiguration": {
+        "fallbackIntentSensitivity": {
+          "level": "LOW"
+        }
+      }
     }
   }
 }
