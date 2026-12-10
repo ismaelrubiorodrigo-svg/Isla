@@ -44,7 +44,13 @@ create policy "miembros crean"  on public.docs for insert to authenticated with 
 create policy "miembros editan" on public.docs for update to authenticated using (public.es_miembro()) with check (public.es_miembro());
 create policy "miembros borran" on public.docs for delete to authenticated using (public.es_miembro());
 
--- 4. Tiempo real (lo que cambia uno lo ve el otro al momento)
+-- 4. Permisos de tabla (los proyectos nuevos de Supabase no los dan por defecto)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.docs to authenticated;
+grant select on public.miembros to authenticated;
+grant execute on function public.es_miembro() to authenticated;
+
+-- 5. Tiempo real (lo que cambia uno lo ve el otro al momento)
 do $$ begin
   alter publication supabase_realtime add table public.docs;
 exception when duplicate_object then null; end $$;
