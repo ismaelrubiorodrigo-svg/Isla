@@ -139,6 +139,10 @@ textarea.f{min-height:180px;line-height:1.5}
 .card h3{font-size:17px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .card h3 a,.card h3 button{font-weight:500;font-size:15px;letter-spacing:0;color:var(--green);text-decoration:none;background:none;border:0;min-height:36px;padding:0}
 .card.hero{background:var(--greenbg);color:#f4f2ec}.card.hero .mut{color:rgb(244 242 236 / .7)}.card.hero h3 a{color:#f4f2ec}
+.hmac{display:flex;align-items:center;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid rgb(255 255 255 / .16)}
+.hmac svg{flex:none}.hmac .hk{fill:#f4f2ec;font-size:17px;font-weight:700}.hmac .hku{fill:rgb(244 242 236 / .65);font-size:9px}
+.hml{flex:1;display:grid;gap:5px;font-size:14px}.hml div{display:grid;grid-template-columns:10px 1fr auto 40px;align-items:center;gap:8px}
+.hml i{width:10px;height:10px;border-radius:3px}.hml span{opacity:.8}.hml small{opacity:.6;text-align:right;font-size:12px}.hml p{margin:2px 0 0;font-size:12px;opacity:.6}
 .hm{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid rgb(255 255 255 / .16)}
 .hm:first-of-type{border-top:0}.hm b{font-size:13px;font-weight:500;opacity:.7;padding-top:2px}
 .hm button{background:none;border:0;color:inherit;text-align:left;padding:0;font-weight:600;font-size:16px}
@@ -318,6 +322,10 @@ const status=t=>{$('#status').textContent=t};
 function grams(l){if(l.unidad==='al gusto')return 0;const ing=S.ing[l.ing];if(!ing)return null;const q=+l.cant||0;if(l.unidad==='g'||l.unidad==='ml')return q;if(l.unidad==='kg'||l.unidad==='l')return q*1000;const u=ing.unidades&&ing.unidades[l.unidad];return u?q*u:null}
 function macros(rec){const t={kcal:0,p:0,hc:0,g:0,f:0};const miss=[];for(const l of rec.ingredientes||[]){const ing=S.ing[l.ing];const gr=grams(l);if(!ing||gr==null||ing.kcal==null){miss.push(ing?ing.nombre:l.ing);continue}const k=gr/100;t.kcal+=ing.kcal*k;t.p+=(ing.p||0)*k;t.hc+=(ing.hc||0)*k;t.g+=(ing.g||0)*k;t.f+=(ing.f||0)*k}const r=rec.raciones||1;const per={};for(const k in t)per[k]=t[k]/r;return{per,total:t,miss,empty:!(rec.ingredientes||[]).length}}
 function macBar(m){const e=m.p*4+m.hc*4+m.g*9||1;return `<div class="mac" aria-hidden="true"><i style="width:${m.p*4/e*100}%;background:var(--p)"></i><i style="width:${m.hc*4/e*100}%;background:var(--hc)"></i><i style="width:${m.g*9/e*100}%;background:var(--g)"></i></div>`}
+function heroMac(m,kc,miss){const parts=[['p','Prot',m.p*4,'#a9d8bb'],['hc','HC',m.hc*4,'#e2c48f'],['g','Grasa',m.g*9,'#ee9f7d']];const e=parts.reduce((a,x)=>a+x[2],0)||1;const R=34,C=2*Math.PI*R;let off=0;
+  const arcs=parts.map(([k,,v,c])=>{const len=v/e*C;const gap=len>4?2:0;const a=`<circle r="${R}" cx="44" cy="44" fill="none" stroke="${c}" stroke-width="10" stroke-dasharray="${Math.max(len-gap,0)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 44 44)"/>`;off+=len;return a}).join('');
+  return `<div class="hmac"><svg viewBox="0 0 88 88" width="96" height="96" role="img" aria-label="Reparto de macros de hoy"><circle r="${R}" cx="44" cy="44" fill="none" stroke="rgb(255 255 255 / .12)" stroke-width="10"/>${arcs}<text x="44" y="44" text-anchor="middle" class="hk">${fmt(kc,0)}</text><text x="44" y="57" text-anchor="middle" class="hku">kcal</text></svg>
+  <div class="hml">${parts.map(([k,l,v,c])=>`<div><i style="background:${c}"></i><span>${l}</span><b>${fmt(m[k],0)} g</b><small>${Math.round(v/e*100)}%</small></div>`).join('')}<p>por persona${miss?' · <span title="Alguna receta no tiene todos los datos">incompleto</span>':''}</p></div></div>`}
 function macNums(m){return `<div class="mnum"><span><i class="dot" style="background:var(--p)"></i>Prot <b>${fmt(m.p)} g</b></span><span><i class="dot" style="background:var(--hc)"></i>HC <b>${fmt(m.hc)} g</b></span><span><i class="dot" style="background:var(--g)"></i>Grasa <b>${fmt(m.g)} g</b></span></div>`}
 const dias=()=>(S.menu&&S.menu.dias)||{};
 function shopping(){const m={};const d=dias();for(const[dk]of DAYS)for(const[mk]of MEALS)for(const it of((d[dk]||{})[mk]||[])){const rec=S.rec[it.r];if(!rec)continue;const f=(it.n||COM)/(rec.raciones||COM);for(const l of rec.ingredientes||[]){const e=m[l.ing]||(m[l.ing]={ing:l.ing,u:{},g:0,gOk:true,from:new Set()});e.u[l.unidad]=(e.u[l.unidad]||0)+(+l.cant||0)*f;const gr=grams(l);if(gr==null)e.gOk=false;else e.g+=gr*f;e.from.add(rec.nombre)}}return m}
@@ -463,10 +471,10 @@ function vHoy(){
   let h=`<div class="hello"><div><h2>${hr<14?'Buenos días':hr<21?'Buenas tardes':'Buenas noches'}${S.yo?', '+PN[S.yo]:''}</h2><p>${esc(ds[0].toUpperCase()+ds.slice(1))}</p></div>
   <div class="hrw">${wxHtml()}<div class="hr"><div class="clock" aria-hidden="true">${pad(now.getHours())}:${pad(now.getMinutes())}</div><div class="chips" style="margin:0"><span class="mut sm" style="align-self:center">Soy</span>${['isma','carla'].map(p=>`<button class="chip${S.yo===p?' on':''}" data-a="yo" data-p="${p}">${PN[p]}</button>`).join('')}</div></div></div></div>`;
   if(!S.menuOk||!S.hechasOk||!S.gotTar)return h+'<p class="mut">Cargando…</p>';
-  const day=dias()[td]||{};let kc=0,any=false;
-  const meals=MEALS.map(([mk,ml])=>{const its=day[mk]||[];its.forEach(it=>{const r=S.rec[it.r];if(r){any=true;kc+=macros(r).per.kcal*(it.n||COM)/COM}});
+  const day=dias()[td]||{};let kc=0,any=false,miss=false;const mt={p:0,hc:0,g:0};
+  const meals=MEALS.map(([mk,ml])=>{const its=day[mk]||[];its.forEach(it=>{const r=S.rec[it.r];if(r){any=true;const m=macros(r),f=(it.n||COM)/COM;kc+=m.per.kcal*f;mt.p+=m.per.p*f;mt.hc+=m.per.hc*f;mt.g+=m.per.g*f;if(m.miss.length||m.empty)miss=true}});
     return `<div class="hm"><b>${ml}</b><div>${its.length?its.map(it=>`<button data-a="det" data-id="${esc(it.r)}">${esc(S.rec[it.r]?.nombre||'(receta borrada)')}</button>`).join('<br>'):'<span class="mut">Sin planificar</span>'}</div></div>`}).join('');
-  h+=`<div class="dash"><div class="dcol"><section class="card hero"><h3>Hoy se come <a href="#menu">Menú ›</a></h3>${meals}${any?`<p class="mut sm" style="margin:10px 0 0">≈ ${fmt(kc,0)} kcal por persona</p>`:''}</section>`;
+  h+=`<div class="dash"><div class="dcol"><section class="card hero"><h3>Hoy se come <a href="#menu">Menú ›</a></h3>${meals}${any?heroMac(mt,kc,miss):''}</section>`;
   const ext=((S.compra&&S.compra.extras)||[]).filter(x=>!x.ok);
   h+=`<section class="card qa"><h3>Falta en casa <a href="#compra">Compra ›</a></h3><form id="qaf"><input class="f" id="qa" placeholder="Leche, papel de cocina…" autocomplete="off" aria-label="Añadir a la lista de la compra"><button class="btn co">Añadir</button></form>
   ${S.qaMsg?`<p class="mut sm" style="margin:8px 0 0">${esc(S.qaMsg)}</p>`:''}${ext.length?`<ul>${ext.slice(-8).map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul>`:'<p class="mut sm" style="margin:8px 0 0">Escribe lo que haga falta y se añade a la lista de esta semana. Puedes separar varias cosas con comas.</p>'}</section>`;
