@@ -162,6 +162,15 @@ textarea.f{min-height:180px;line-height:1.5}
 .evh{font-weight:600;font-variant-numeric:tabular-nums;font-size:15px;color:var(--green)}.evh small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 .evt{display:block;font-weight:500}.evl{display:block}
 .ev.past{opacity:.45}
+.hab-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.hab-btn{border:0;border-radius:14px;min-height:52px;font-weight:600;font-size:16px;background:var(--fill)}
+.hab-btn.si.on{background:var(--green);color:var(--ld10)}.hab-btn.no.on{background:#c47a5a;color:#fff}
+.hab-r{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:84px;height:84px;flex:none}.ring svg{width:100%;height:100%}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.hab-t{display:flex;align-items:center;gap:10px}.hab-t b{display:block}.hab-t .sm{display:block}
+.hab-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.hd{width:10px;height:10px;border-radius:50%;background:var(--fill)}.hd.si{background:var(--green)}.hd.no{background:#c47a5a}.hd.fut{opacity:.4}.hd.hoy{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
 .stat{font-weight:700;font-size:32px;letter-spacing:-.02em;line-height:1}
 </style>
 
@@ -418,6 +427,31 @@ function wxHtml(){const w=S.wx;if(!w||!w.ahora)return '';const a=w.ahora,td=ymd(
   <div class="wx-src">Burgos · ${w.fuente==='AEMET'?'Fuente: AEMET':'Open-Meteo'}</div></div>`;
 }
 
+/* ---------- ¿hemos comido bien? ---------- */
+let habUnsub=null,habMes='';
+const mesKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+function subHab(){if(!db)return;const m=mesKey(new Date());if(m===habMes)return;habMes=m;off(habUnsub);S.habOk=false;S.hab=null;
+  habUnsub=db.doc('habitos/'+m).onSnapshot(s=>{if(m!==habMes)return;S.hab=s.exists?s.data():null;S.habOk=true;if(S.view==='hoy')render()},()=>{S.habOk=true})}
+function setHab(v){if(!S.habOk)return;const d=new Date(),k=String(d.getDate()),dias={...((S.hab&&S.hab.dias)||{})};
+  if(dias[k]===v)delete dias[k];else dias[k]=v;S.hab={dias};render();w(()=>db.doc('habitos/'+mesKey(d)).set({dias,actualizado:Date.now()}))}
+function faceSvg(pct){const c=pct>=90?'var(--green)':pct>=70?'#c9a046':'#c47a5a';
+  const mouth=pct>=90?'M13 23q7 7 14 0':pct>=70?'M13.5 25h13':'M13 27q7-7 14 0';
+  return `<svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="${c}" stroke-width="2.4"/><circle cx="14.5" cy="16" r="2" fill="${c}"/><circle cx="25.5" cy="16" r="2" fill="${c}"/><path d="${mouth}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></svg>`}
+function habCard(){
+  const now=new Date(),today=now.getDate(),dias=(S.hab&&S.hab.dias)||{},v=dias[String(today)];
+  const reg=Object.values(dias),si=reg.filter(x=>x===true).length,n=reg.length,pct=n?Math.round(si/n*100):null;
+  const col=pct==null?'var(--line)':pct>=90?'var(--green)':pct>=70?'#c9a046':'#c47a5a';
+  const r=34,C=2*Math.PI*r,len=pct==null?0:C*pct/100;
+  const last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  const mes=now.toLocaleDateString('es-ES',{month:'long'});
+  let dots='';for(let d=1;d<=last;d++){const x=dias[String(d)];dots+=`<i class="hd${x===true?' si':x===false?' no':''}${d===today?' hoy':''}${d>today?' fut':''}" title="${d}"></i>`}
+  return `<section class="card hab"><h3>¿Hemos comido bien hoy?</h3>
+  <div class="hab-b"><button class="hab-btn si${v===true?' on':''}" data-a="hab" data-v="1" aria-pressed="${v===true}">Sí</button><button class="hab-btn no${v===false?' on':''}" data-a="hab" data-v="0" aria-pressed="${v===false}">No</button></div>
+  <div class="hab-r"><div class="ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--fill)" stroke-width="8"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${len} ${C}" transform="rotate(-90 40 40)"/></svg><span>${pct==null?'–':pct+'%'}</span></div>
+  <div class="hab-t">${pct==null?'<span class="mut">Aún no hay días marcados este mes.</span>':`${faceSvg(pct)}<div><b>${si} de ${n} días</b><span class="mut sm">comiendo bien en ${esc(mes)}</span></div>`}</div></div>
+  <div class="hab-dots" aria-label="Días del mes">${dots}</div></section>`;
+}
+
 /* ---------- hoy y tareas ---------- */
 function nextBd(c){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let d=new Date(t0.getFullYear(),c.mes-1,c.dia);if(d<t0)d=new Date(t0.getFullYear()+1,c.mes-1,c.dia);return{d,days:Math.round((d-t0)/864e5),age:c.anio?d.getFullYear()-c.anio:null}}
 const bdays=()=>Object.values(S.cum).filter(c=>c.dia&&c.mes).map(c=>({c,...nextBd(c)})).sort((a,b)=>a.days-b.days);
@@ -446,9 +480,7 @@ function vHoy(){
   ${!S.agOk?'<p class="mut sm">Cargando…</p>':evs.length?evs.map(evRow).join(''):`<p class="mut" style="margin:4px 0 8px">${ag?'Nada en el calendario hoy.':'El calendario Isla se conectará en el siguiente paso.'}</p>`}
   ${hoyB.map(b=>`<div class="bd today"><span>Cumple ${esc(b.c.nombre)}${b.age?' ('+b.age+')':''}</span><span>¡Hoy!</span></div>`).join('')}
   <h3 style="margin-top:16px;font-size:15px">Próximos cumpleaños <button data-a="cums">Gestionar</button></h3>${prox.map(b=>`<div class="bd"><span>${esc(b.c.nombre)}${b.age?` <span class="mut sm">(${b.age})</span>`:''}</span><span class="mut" style="white-space:nowrap">${b.days===1?'Mañana':esc(b.d.getDate()+' '+MESES[b.d.getMonth()].slice(0,3))+' · en '+b.days+' días'}</span></div>`).join('')}${!prox.length?`<p class="mut sm">${bs.length?'No hay más cumpleaños guardados.':'Añade los cumpleaños de familia y amigos.'}</p>`:''}</section>`;
-  const prog=p=>{const m=forPerson(ins,p),d=m.filter(i=>S.hechas[i.key]).length;return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="who" style="font-size:15px">${av(p)}${PN[p]}</span><b>${d}/${m.length}</b></div><div class="prog"><i style="width:${m.length?d/m.length*100:0}%"></i></div></div>`};
-  let pend='–';if(S.compraOk){const sh=shopping(),mk=(S.compra&&S.compra.marcados)||{};pend=Object.keys(sh).filter(k=>!mk[k]).length+((S.compra&&S.compra.extras)||[]).filter(x=>!x.ok).length}
-  h+=`<section class="card wk"><h3>La semana <a href="#tareas">Tareas ›</a></h3>${prog('isma')}${prog('carla')}<div style="display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:14px"><div><div class="stat">${pend}</div><span class="mut sm">pendientes en la compra</span></div><a class="btn" href="#compra" style="display:inline-grid;place-items:center;text-decoration:none">Ver compra</a></div></section></div></div>`;
+  h+=habCard()+'</div></div>';
   return h;
 }
 function vTareas(){
@@ -667,6 +699,7 @@ document.addEventListener('click',e=>{
   else if(a==='edi')openIng(b.dataset.id);
   else if(a==='srv'){S.sheet.n=Math.max(1,(S.sheet.n||COM)+ +b.dataset.d);openDetail(S.sheet.id,true)}
   else if(a==='cat'){S.cat=b.dataset.c;render()}
+  else if(a==='hab')setHab(b.dataset.v==='1');
   else if(a==='yoall'){S.yo='';try{localStorage.setItem('isla.yo','')}catch(e){}render()}
   else if(a==='yo'){S.yo=S.yo===b.dataset.p?'':b.dataset.p;try{localStorage.setItem('isla.yo',S.yo)}catch(e){}render()}
   else if(a==='newt')openTarea(null);
@@ -717,7 +750,7 @@ route();
 setInterval(()=>{const c=document.querySelector('.clock');if(c){const n=new Date();c.textContent=pad(n.getHours())+':'+pad(n.getMinutes())}},10000);
 let lastMin=-1;setInterval(()=>{const n=new Date(),m=n.getHours()*60+n.getMinutes();if(m===lastMin)return;lastMin=m;
   if(S.view!=='hoy'||S.sheet)return;const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&ae.type!=='checkbox')return;
-  if(S.week!==curWeek()){S.week=curWeek();subWeek()}subAgenda();loadWx(false);if(m%15===0)syncAgenda(false);if(m%5===0||m===0)render()},15000);
+  if(S.week!==curWeek()){S.week=curWeek();subWeek()}subAgenda();subHab();loadWx(false);if(m%15===0)syncAgenda(false);if(m%5===0||m===0)render()},15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='hoy'){subAgenda();syncAgenda(false);if(S.week!==curWeek()){S.week=curWeek();subWeek()}render()}});
 (async()=>{
   try{db=await window.ISLA_READY}catch(e){db=null}
@@ -730,6 +763,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view===
   db.doc('config/cumples').onSnapshot(s=>{S.ign=(s.exists&&s.data().ignorados)||[];S.ignOk=true;autoSync()},()=>{});
   subWeek();
   subAgenda();
+  subHab();
   loadWx(true);
 })();
 }
