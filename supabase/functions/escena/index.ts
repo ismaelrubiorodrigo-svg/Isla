@@ -18,20 +18,21 @@ Deno.serve(async (req) => {
     const { data: u } = await sb.auth.getUser(jwt);
     const email = u?.user?.email?.toLowerCase();
     if (!email) return json({ error: "Sin sesión" }, 401);
-    const { data: m } = await sb.from("miembros").select("email").eq("email", email).maybeSingle();
+    const { data: m } = await sb.from("miembros").select("email").ilike("email", email).maybeSingle();
     if (!m) return json({ error: "No autorizado" }, 403);
 
-    const { id } = await req.json();
+    const { id, accion } = await req.json();
     const { data: cfg } = await sb.from("docs").select("data").eq("path", "config/escenas").maybeSingle();
-    const esc = ((cfg?.data?.lista ?? []) as { id: string; device: string }[]).find((e) => e.id === id);
-    if (!esc?.device) return json({ error: "Escena no encontrada" }, 404);
+    const esc = ((cfg?.data?.lista ?? []) as { id: string; device: string; deviceOff?: string }[]).find((e) => e.id === id);
+    const device = accion === "off" ? esc?.deviceOff : esc?.device;
+    if (!device) return json({ error: accion === "off" ? "Esta escena no tiene rutina de apagado" : "Escena no encontrada" }, 404);
 
     const token = Deno.env.get("VOICEMONKEY_TOKEN");
     if (!token) return json({ error: "Falta VOICEMONKEY_TOKEN" }, 500);
     const r = await fetch("https://api-v3.voicemonkey.io/trigger", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token, device: esc.device }),
+      body: JSON.stringify({ token, device }),
     });
     const out = await r.json().catch(() => ({}));
     if (!r.ok || out.success === false) return json({ error: "Voice Monkey: " + (out.message ?? r.status) }, 502);
