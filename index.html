@@ -450,6 +450,7 @@ function wxHtml(){const w=S.wx;if(!w||!w.ahora)return '';const a=w.ahora,td=ymd(
 
 /* ---------- ¿hemos comido bien? ---------- */
 let habUnsub=[],habMes='';
+const mesKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 const MEALS3=[['desayuno','Desayuno'],['comida','Comida'],['cena','Cena']];
 /* ¿Hemos comido bien? — un documento por persona y mes: comidas/AAAA-MM-isma, comidas/AAAA-MM-carla
    {dias:{'12':{desayuno:true,comida:false,cena:true}}} — así cada uno escribe solo el suyo */
