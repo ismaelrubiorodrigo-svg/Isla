@@ -174,6 +174,11 @@ textarea.f{min-height:180px;line-height:1.5}
 .evh{font-weight:600;font-variant-numeric:tabular-nums;font-size:15px;color:var(--green)}.evh small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 .evt{display:block;font-weight:500}.evl{display:block}
 .ev.past{opacity:.45}
+.meals{display:grid;gap:8px;margin:2px 0 14px}.meal{display:flex;align-items:center;justify-content:space-between;gap:10px}.meal>span{font-weight:600}
+.mb{display:flex;gap:6px}.mbtn{border:0;border-radius:12px;min-height:42px;min-width:72px;padding:0 12px;font:inherit;font-weight:600;font-size:15px;background:var(--fill);color:var(--ink)}
+.mbtn.si.on{background:var(--green);color:var(--ld10)}.mbtn.no.on{background:#c47a5a;color:#fff}
+.hab-both{display:grid;gap:12px}.hab-p{display:flex;align-items:center;gap:12px}.hab-p b,.hab-p .sm{display:block}
+.ring.sm{width:60px;height:60px}.ring.sm span{font-size:14px}.hd.mid{background:#c9a046}.hab-o{margin:10px 0 0}
 .hab-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
 .hab-btn{border:0;border-radius:14px;min-height:52px;font-weight:600;font-size:16px;background:var(--fill)}
 .hab-btn.si.on{background:var(--green);color:var(--ld10)}.hab-btn.no.on{background:#c47a5a;color:#fff}
@@ -444,12 +449,17 @@ function wxHtml(){const w=S.wx;if(!w||!w.ahora)return '';const a=w.ahora,td=ymd(
 }
 
 /* ---------- ¿hemos comido bien? ---------- */
-let habUnsub=null,habMes='';
-const mesKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
-function subHab(){if(!db)return;const m=mesKey(new Date());if(m===habMes)return;habMes=m;off(habUnsub);S.habOk=false;S.hab=null;
-  habUnsub=db.doc('habitos/'+m).onSnapshot(s=>{if(m!==habMes)return;S.hab=s.exists?s.data():null;S.habOk=true;if(S.view==='hoy')render()},()=>{S.habOk=true})}
-function setHab(v){if(!S.habOk)return;const d=new Date(),k=String(d.getDate()),dias={...((S.hab&&S.hab.dias)||{})};
-  if(dias[k]===v)delete dias[k];else dias[k]=v;S.hab={dias};render();w(()=>db.doc('habitos/'+mesKey(d)).set({dias,actualizado:Date.now()}))}
+let habUnsub=[],habMes='';
+const MEALS3=[['desayuno','Desayuno'],['comida','Comida'],['cena','Cena']];
+/* ¿Hemos comido bien? — un documento por persona y mes: comidas/AAAA-MM-isma, comidas/AAAA-MM-carla
+   {dias:{'12':{desayuno:true,comida:false,cena:true}}} — así cada uno escribe solo el suyo */
+function subHab(){if(!db)return;const m=mesKey(new Date());if(m===habMes)return;habMes=m;habUnsub.forEach(off);habUnsub=[];S.hab={isma:{},carla:{}};S.habOk={};
+  ['isma','carla'].forEach(p=>habUnsub.push(db.doc('comidas/'+m+'-'+p).onSnapshot(s=>{if(m!==habMes)return;S.hab={...S.hab,[p]:(s.exists&&s.data().dias)||{}};S.habOk={...S.habOk,[p]:true};if(S.view==='hoy')render()},()=>{S.habOk={...S.habOk,[p]:true}})))}
+function setMeal(meal,v){const p=S.yo;if(!p||!(S.habOk&&S.habOk[p]))return;const d=new Date(),k=String(d.getDate());
+  const dias={...(S.hab[p]||{})};const dia={...(dias[k]||{})};if(dia[meal]===v)delete dia[meal];else dia[meal]=v;
+  if(Object.keys(dia).length)dias[k]=dia;else delete dias[k];S.hab={...S.hab,[p]:dias};render();
+  w(()=>db.doc('comidas/'+mesKey(d)+'-'+p).set({dias,persona:p,actualizado:Date.now()}))}
+function habStats(dias){let si=0,n=0;Object.values(dias||{}).forEach(d=>Object.values(d).forEach(v=>{n++;if(v===true)si++}));return{si,n,pct:n?Math.round(si/n*100):null}}
 function faceSvg(pct){const c=pct>=90?'var(--green)':pct>=70?'#c9a046':'#c47a5a';
   const mouth=pct>=90?'M13 23q7 7 14 0':pct>=70?'M13.5 25h13':'M13 27q7-7 14 0';
   return `<svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="${c}" stroke-width="2.4"/><circle cx="14.5" cy="16" r="2" fill="${c}"/><circle cx="25.5" cy="16" r="2" fill="${c}"/><path d="${mouth}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></svg>`}
@@ -470,18 +480,21 @@ function saveEscenas(){const rows=[...document.querySelectorAll('#escl .escr')];
   if(lista.some(e=>!e.device)){$('#esc-err').textContent='Falta el ID del Routine Trigger en alguna escena.';return}
   S.esc=lista;closeSheet();render();w(()=>db.doc('config/escenas').set({lista}))}
 function habCard(){
-  const now=new Date(),today=now.getDate(),dias=(S.hab&&S.hab.dias)||{},v=dias[String(today)];
-  const reg=Object.values(dias),si=reg.filter(x=>x===true).length,n=reg.length,pct=n?Math.round(si/n*100):null;
-  const col=pct==null?'var(--line)':pct>=90?'var(--green)':pct>=70?'#c9a046':'#c47a5a';
-  const r=34,C=2*Math.PI*r,len=pct==null?0:C*pct/100;
-  const last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  const now=new Date(),today=now.getDate(),k=String(today),yo=S.yo,H=S.hab||{isma:{},carla:{}};
   const mes=now.toLocaleDateString('es-ES',{month:'long'});
-  let dots='';for(let d=1;d<=last;d++){const x=dias[String(d)];dots+=`<i class="hd${x===true?' si':x===false?' no':''}${d===today?' hoy':''}${d>today?' fut':''}" title="${d}"></i>`}
-  return `<section class="card hab"><h3>¿Hemos comido bien hoy?</h3>
-  <div class="hab-b"><button class="hab-btn si${v===true?' on':''}" data-a="hab" data-v="1" aria-pressed="${v===true}">Sí</button><button class="hab-btn no${v===false?' on':''}" data-a="hab" data-v="0" aria-pressed="${v===false}">No</button></div>
-  <div class="hab-r"><div class="ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--fill)" stroke-width="8"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${len} ${C}" transform="rotate(-90 40 40)"/></svg><span>${pct==null?'–':pct+'%'}</span></div>
-  <div class="hab-t">${pct==null?'<span class="mut">Aún no hay días marcados este mes.</span>':`${faceSvg(pct)}<div><b>${si} de ${n} días</b><span class="mut sm">comiendo bien en ${esc(mes)}</span></div>`}</div></div>
-  <div class="hab-dots" aria-label="Días del mes">${dots}</div></section>`;
+  const colOf=pct=>pct==null?'var(--line)':pct>=90?'var(--green)':pct>=70?'#c9a046':'#c47a5a';
+  const ring=(pct,big)=>{const r=34,C=2*Math.PI*r,len=pct==null?0:C*pct/100;return `<div class="ring${big?'':' sm'}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--fill)" stroke-width="8"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${colOf(pct)}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${len} ${C}" transform="rotate(-90 40 40)"/></svg><span>${pct==null?'–':pct+'%'}</span></div>`};
+  let h=`<section class="card hab"><h3>¿Hemos comido bien hoy?</h3>`;
+  if(!yo){
+    h+=`<p class="mut sm" style="margin:0 0 12px">Elige arriba quién eres (<b>Isma</b> o <b>Carla</b>) para responder.</p><div class="hab-both">${['isma','carla'].map(p=>{const st=habStats(H[p]);return `<div class="hab-p">${ring(st.pct,false)}<div><b>${PN[p]}</b><span class="mut sm">${st.n?`${st.si} de ${st.n} comidas bien`:'Sin respuestas este mes'}</span></div></div>`}).join('')}</div></section>`;
+    return h}
+  const mine=H[yo]||{},hoy=mine[k]||{},st=habStats(mine),otro=yo==='isma'?'carla':'isma',so=habStats(H[otro]);
+  h+=`<div class="meals">${MEALS3.map(([m,l])=>{const v=hoy[m];return `<div class="meal"><span>${l}</span><div class="mb"><button class="mbtn si${v===true?' on':''}" data-a="meal" data-m="${m}" data-v="1" aria-pressed="${v===true}" aria-label="${l}: bien">Bien</button><button class="mbtn no${v===false?' on':''}" data-a="meal" data-m="${m}" data-v="0" aria-pressed="${v===false}" aria-label="${l}: mal">Mal</button></div></div>`}).join('')}</div>`;
+  h+=`<div class="hab-r">${ring(st.pct,true)}<div class="hab-t">${st.pct==null?'<span class="mut">Aún no has respondido ninguna comida este mes.</span>':`${faceSvg(st.pct)}<div><b>${st.si} de ${st.n} comidas</b><span class="mut sm">bien en ${esc(mes)}, ${PN[yo]}</span></div>`}</div></div>`;
+  const last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();let dots='';
+  for(let d=1;d<=last;d++){const x=habStats({a:mine[String(d)]});const cls=x.n?(x.pct>=90?' si':x.pct>=50?' mid':' no'):'';dots+=`<i class="hd${cls}${d===today?' hoy':''}${d>today?' fut':''}" title="${d}${x.n?': '+x.si+'/'+x.n:''}"></i>`}
+  h+=`<div class="hab-dots" aria-label="Días del mes">${dots}</div><p class="mut sm hab-o">${PN[otro]}: ${so.pct==null?'sin respuestas este mes':so.pct+'% ('+so.si+' de '+so.n+')'}</p></section>`;
+  return h;
 }
 
 /* ---------- hoy y tareas ---------- */
@@ -618,7 +631,7 @@ async function syncCal(force){
 async function exportAll(){
   show('<div class="ph"><button class="btn ico" data-a="close" aria-label="Cerrar">✕</button></div><h2>Exportar datos</h2><p class="mut">Preparando…</p>');
   const out={version:1,exportado:Date.now(),docs:{}};
-  try{for(const c of ['ingredientes','recetas','tareas','cumples','menu','compra','tareasHechas','agenda','config']){const col=db.collection(c);const q=typeof col.get==='function'?await col.get():await new Promise((res,rej)=>{let u=null,done=false;u=col.onSnapshot(s=>{if(done)return;done=true;res(s);setTimeout(()=>off(u),0)},rej)});q.docs.forEach(d=>{out.docs[c+'/'+d.id]=d.data()})}}
+  try{for(const c of ['ingredientes','recetas','tareas','cumples','menu','compra','tareasHechas','agenda','config','comidas','habitos']){const col=db.collection(c);const q=typeof col.get==='function'?await col.get():await new Promise((res,rej)=>{let u=null,done=false;u=col.onSnapshot(s=>{if(done)return;done=true;res(s);setTimeout(()=>off(u),0)},rej)});q.docs.forEach(d=>{out.docs[c+'/'+d.id]=d.data()})}}
   catch(e){$('#panel').innerHTML+='<p class="err">No se pudo leer todo. Inténtalo de nuevo.</p>';return}
   const txt=JSON.stringify(out);
   show(`<div class="ph"><button class="btn ico" data-a="close" aria-label="Cerrar">✕</button><button class="btn co" data-a="expcopy">Copiar</button></div><h2>Exportar datos</h2><p class="mut">${Object.keys(out.docs).length} elementos. Copia este texto y guárdalo como copia de seguridad, o pégalo en Cuenta → Importar.</p><textarea class="f" id="exp-t" readonly style="min-height:300px;font:12px/1.4 ui-monospace,monospace">${esc(txt)}</textarea>`);
@@ -745,7 +758,7 @@ document.addEventListener('click',e=>{
   else if(a==='edi')openIng(b.dataset.id);
   else if(a==='srv'){S.sheet.n=Math.max(1,(S.sheet.n||COM)+ +b.dataset.d);openDetail(S.sheet.id,true)}
   else if(a==='cat'){S.cat=b.dataset.c;render()}
-  else if(a==='hab')setHab(b.dataset.v==='1');
+  else if(a==='meal')setMeal(b.dataset.m,b.dataset.v==='1');
   else if(a==='yoall'){S.yo='';try{localStorage.setItem('isla.yo','')}catch(e){}render()}
   else if(a==='yo'){S.yo=S.yo===b.dataset.p?'':b.dataset.p;try{localStorage.setItem('isla.yo',S.yo)}catch(e){}render()}
   else if(a==='newt')openTarea(null);
