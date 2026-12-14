@@ -179,7 +179,8 @@ textarea.f{min-height:180px;line-height:1.5}
 .mb{display:flex;gap:6px}.mbtn{border:0;border-radius:12px;min-height:42px;min-width:72px;padding:0 12px;font:inherit;font-weight:600;font-size:15px;background:var(--fill);color:var(--ink)}
 .mbtn.si.on{background:var(--green);color:var(--ld10)}.mbtn.no.on{background:#c47a5a;color:#fff}
 .hab-both{display:grid;gap:12px}.hab-p{display:flex;align-items:center;gap:12px}.hab-p b,.hab-p .sm{display:block}
-.ring.sm{width:60px;height:60px}.ring.sm span{font-size:14px}.hd.mid{background:#e08a2e}.hab-o{margin:10px 0 0}
+.ring.sm{width:60px;height:60px}.ring.sm span{font-size:14px}.hd.mid{background:#e08a2e}button.hd{border:0;padding:0;cursor:pointer}button.hd:hover{transform:scale(1.25)}.hd.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--green)}
+.hab-sel{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--fill);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:14px}.hab-sel span::first-letter{text-transform:uppercase}.hab-sel button{background:none;border:0;color:var(--green);font:inherit;font-weight:600;padding:0}.hab-o{margin:10px 0 0}
 .hab-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
 .hab-btn{border:0;border-radius:14px;min-height:52px;font-weight:600;font-size:16px;background:var(--fill)}
 .hab-btn.si.on{background:var(--green);color:var(--ld10)}.hab-btn.no.on{background:#c47a5a;color:#fff}
@@ -188,7 +189,7 @@ textarea.f{min-height:180px;line-height:1.5}
 .ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
 .hab-t{display:flex;align-items:center;gap:10px}.hab-t b{display:block}.hab-t .sm{display:block}
 .hab-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
-.hd{width:10px;height:10px;border-radius:50%;background:var(--fill)}.hd.si{background:var(--green)}.hd.no{background:#c8413a}.hd.fut{opacity:.4}.hd.hoy{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.hd{width:12px;height:12px;border-radius:50%;background:var(--fill)}.hd.si{background:var(--green)}.hd.no{background:#c8413a}.hd.fut{opacity:.4}.hd.hoy{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
 .stat{font-weight:700;font-size:32px;letter-spacing:-.02em;line-height:1}
 </style>
 
@@ -458,9 +459,10 @@ const mesKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 const MEALS3=[['desayuno','Desayuno'],['comida','Comida'],['cena','Cena']];
 /* ¿Hemos comido bien? — un documento por persona y mes: comidas/AAAA-MM-isma, comidas/AAAA-MM-carla
    {dias:{'12':{desayuno:true,comida:false,cena:true}}} — así cada uno escribe solo el suyo */
-function subHab(){if(!db)return;const m=mesKey(new Date());if(m===habMes)return;habMes=m;habUnsub.forEach(off);habUnsub=[];S.hab={isma:{},carla:{}};S.habOk={};
+function subHab(){if(!db)return;const m=mesKey(new Date());if(m===habMes)return;habMes=m;S.habDia=0;habUnsub.forEach(off);habUnsub=[];S.hab={isma:{},carla:{}};S.habOk={};
   ['isma','carla'].forEach(p=>habUnsub.push(db.doc('comidas/'+m+'-'+p).onSnapshot(s=>{if(m!==habMes)return;S.hab={...S.hab,[p]:(s.exists&&s.data().dias)||{}};S.habOk={...S.habOk,[p]:true};if(S.view==='hoy')render()},()=>{S.habOk={...S.habOk,[p]:true}})))}
-function setMeal(meal,v){const p=S.yo;if(!p||!(S.habOk&&S.habOk[p]))return;const d=new Date(),k=String(d.getDate());
+function habDay(){const t=new Date().getDate();return S.habDia&&S.habDia<=t?S.habDia:t}
+function setMeal(meal,v){const p=S.yo;if(!p||!(S.habOk&&S.habOk[p]))return;const d=new Date(),k=String(habDay());
   const dias={...(S.hab[p]||{})};const dia={...(dias[k]||{})};if(dia[meal]===v)delete dia[meal];else dia[meal]=v;
   if(Object.keys(dia).length)dias[k]=dia;else delete dias[k];S.hab={...S.hab,[p]:dias};render();
   w(()=>db.doc('comidas/'+mesKey(d)+'-'+p).set({dias,persona:p,actualizado:Date.now()}))}
@@ -488,7 +490,7 @@ function saveEscenas(){const rows=[...document.querySelectorAll('#escl .escr')];
   if(lista.some(e=>!e.device)){$('#esc-err').textContent='Falta el ID del Routine Trigger en alguna escena.';return}
   S.esc=lista;closeSheet();render();w(()=>db.doc('config/escenas').set({lista}))}
 function habCard(){
-  const now=new Date(),today=now.getDate(),k=String(today),yo=S.yo,H=S.hab||{isma:{},carla:{}};
+  const now=new Date(),today=now.getDate(),sel=habDay(),k=String(sel),yo=S.yo,H=S.hab||{isma:{},carla:{}};
   const mes=now.toLocaleDateString('es-ES',{month:'long'});
   const colOf=habCol;
   const ring=(pct,big)=>{const r=34,C=2*Math.PI*r,len=pct==null?0:C*pct/100;return `<div class="ring${big?'':' sm'}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--fill)" stroke-width="8"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="${colOf(pct)}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${len} ${C}" transform="rotate(-90 40 40)"/></svg><span>${pct==null?'–':pct+'%'}</span></div>`};
@@ -496,12 +498,12 @@ function habCard(){
   if(!yo){
     h+=`<p class="mut sm" style="margin:0 0 12px">Elige arriba quién eres (<b>Isma</b> o <b>Carla</b>) para responder.</p><div class="hab-both">${['isma','carla'].map(p=>{const st=habStats(H[p]);return `<div class="hab-p">${ring(st.pct,false)}<div><b>${PN[p]}</b><span class="mut sm">${st.n?`${st.si} de ${st.n} comidas bien`:'Sin respuestas este mes'}</span></div></div>`}).join('')}</div></section>`;
     return h}
-  const mine=H[yo]||{},hoy=mine[k]||{},st=habStats(mine),otro=yo==='isma'?'carla':'isma',so=habStats(H[otro]);
-  h+=`<div class="meals">${MEALS3.map(([m,l])=>{const v=hoy[m];return `<div class="meal"><span>${l}</span><div class="mb"><button class="mbtn si${v===true?' on':''}" data-a="meal" data-m="${m}" data-v="1" aria-pressed="${v===true}" aria-label="${l}: bien">Bien</button><button class="mbtn no${v===false?' on':''}" data-a="meal" data-m="${m}" data-v="0" aria-pressed="${v===false}" aria-label="${l}: mal">Mal</button></div></div>`}).join('')}</div>`;
+  const mine=H[yo]||{},hoy=mine[k]||{},esHoy=sel===today,selTxt=esHoy?'':new Date(now.getFullYear(),now.getMonth(),sel).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'}),st=habStats(mine),otro=yo==='isma'?'carla':'isma',so=habStats(H[otro]);
+  h+=(esHoy?'':`<div class="hab-sel"><span>Editando el <b>${esc(selTxt)}</b></span><button data-a="habhoy">Volver a hoy</button></div>`)+`<div class="meals">${MEALS3.map(([m,l])=>{const v=hoy[m];return `<div class="meal"><span>${l}</span><div class="mb"><button class="mbtn si${v===true?' on':''}" data-a="meal" data-m="${m}" data-v="1" aria-pressed="${v===true}" aria-label="${l}: bien">Bien</button><button class="mbtn no${v===false?' on':''}" data-a="meal" data-m="${m}" data-v="0" aria-pressed="${v===false}" aria-label="${l}: mal">Mal</button></div></div>`}).join('')}</div>`;
   h+=`<div class="hab-r">${ring(st.pct,true)}<div class="hab-t">${st.pct==null?'<span class="mut">Aún no has respondido ninguna comida este mes.</span>':`${faceSvg(st.pct)}<div><b>${st.si} de ${st.n} comidas</b><span class="mut sm">bien en ${esc(mes)}, ${PN[yo]}</span></div>`}</div></div>`;
   const last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();let dots='';
-  for(let d=1;d<=last;d++){const x=habStats({a:mine[String(d)]});const cls=x.n?(x.pct>=HAB_OK?' si':x.pct>=HAB_MID?' mid':' no'):'';dots+=`<i class="hd${cls}${d===today?' hoy':''}${d>today?' fut':''}" title="${d}${x.n?': '+x.si+'/'+x.n:''}"></i>`}
-  h+=`<div class="hab-dots" aria-label="Días del mes">${dots}</div><p class="mut sm hab-o">${PN[otro]}: ${so.pct==null?'sin respuestas este mes':so.pct+'% ('+so.si+' de '+so.n+')'}</p></section>`;
+  for(let d=1;d<=last;d++){const x=habStats({a:mine[String(d)]});const cls=x.n?(x.pct>=HAB_OK?' si':x.pct>=HAB_MID?' mid':' no'):'';dots+=d>today?`<i class="hd fut" title="${d}"></i>`:`<button class="hd${cls}${d===today?' hoy':''}${d===sel?' sel':''}" data-a="habdia" data-d="${d}" title="${d}${x.n?': '+x.si+'/'+x.n:''} · toca para editar" aria-label="Editar el día ${d}"></button>`}
+  h+=`<div class="hab-dots" aria-label="Días del mes">${dots}</div><p class="mut sm hab-o">Toca un día para corregirlo · ${PN[otro]}: ${so.pct==null?'sin respuestas este mes':so.pct+'% ('+so.si+' de '+so.n+')'}</p></section>`;
   return h;
 }
 
@@ -772,6 +774,8 @@ document.addEventListener('click',e=>{
   else if(a==='srv'){S.sheet.n=Math.max(1,(S.sheet.n||COM)+ +b.dataset.d);openDetail(S.sheet.id,true)}
   else if(a==='cat'){S.cat=b.dataset.c;render()}
   else if(a==='meal')setMeal(b.dataset.m,b.dataset.v==='1');
+  else if(a==='habdia'){const d=+b.dataset.d;S.habDia=d===new Date().getDate()?0:d;render()}
+  else if(a==='habhoy'){S.habDia=0;render()}
   else if(a==='yoall'){S.yo='';try{localStorage.setItem('isla.yo','')}catch(e){}render()}
   else if(a==='yo'){S.yo=S.yo===b.dataset.p?'':b.dataset.p;try{localStorage.setItem('isla.yo',S.yo)}catch(e){}render()}
   else if(a==='newt')openTarea(null);
