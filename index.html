@@ -602,7 +602,9 @@ let agUnsub=null,agDay='';
 function subAgenda(){if(!db)return;const d=ymd(new Date());if(d===agDay)return;agDay=d;off(agUnsub);S.agOk=false;S.agenda=null;
   agUnsub=db.doc('agenda/'+d).onSnapshot(s=>{if(d!==agDay)return;S.agenda=s.exists?s.data():null;S.agOk=true;if(S.view==='hoy')render()},()=>{S.agOk=true});
   setTimeout(()=>syncAgenda(true),1500)}
-async function calList(input){let mcp=null;try{mcp=typeof claude!=='undefined'&&claude.use?await claude.use('mcp'):null}catch(e){mcp=null}if(!mcp)return null;
+async function calAgendaFn(input){if(!window.islaSB)return null;const a=new Date(input.startTime),b=new Date(input.endTime);
+  try{const {data,error}=await window.islaSB.functions.invoke('agenda',{body:{desde:a.getTime(),hasta:b.getTime()}});if(error||!data||!data.ok){console.warn('agenda',error||data);return null}return data.eventos}catch(e){console.warn('agenda',e);return null}}
+async function calList(input){let mcp=null;try{mcp=typeof claude!=='undefined'&&claude.use?await claude.use('mcp'):null}catch(e){mcp=null}if(!mcp)return calAgendaFn(input);
   if(mcp.server){const sv=await mcp.server('Google Calendar');return findEvents(await sv.list_events(input))}const r=await mcp.callTool('Google Calendar','list_events',input);return findEvents(r&&r.payload)}
 async function syncAgenda(force){
   if(!db||S.agSyncing)return;if(!force&&Date.now()-(S.agLast||0)<10*6e4)return;S.agSyncing=true;

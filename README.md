@@ -62,3 +62,8 @@ El widget del tiempo de la pantalla Hoy usa Open-Meteo hasta que esté activa la
 4. Voice Monkey → API → copiar el token. Supabase → Edge Functions → Secrets → `VOICEMONKEY_TOKEN`.
 5. Desplegar la función `escena` (supabase/functions/escena) con verificación JWT activada.
 6. ISLA → Hoy → Ambiente → Configurar: nombre, icono e ID de cada trigger.
+
+## Agenda (calendario Isla)
+1. Google Calendar → Configuración → calendario «Isla» → «Dirección secreta en formato iCal» → copiar.
+2. Supabase → Edge Functions → Secrets → `ISLA_ICAL_URL` = esa dirección (no compartirla).
+3. Desplegar la función `agenda` (supabase/functions/agenda) con verificación JWT activada.
