@@ -174,6 +174,7 @@ textarea.f{min-height:180px;line-height:1.5}
 .evh{font-weight:600;font-variant-numeric:tabular-nums;font-size:15px;color:var(--green)}.evh small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 .evt{display:block;font-weight:500}.evl{display:block}
 .ev.past{opacity:.45}
+.ckl{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:15px}.ckl input{width:18px;height:18px}
 .meals{display:grid;gap:8px;margin:2px 0 14px}.meal{display:flex;align-items:center;justify-content:space-between;gap:10px}.meal>span{font-weight:600}
 .mb{display:flex;gap:6px}.mbtn{border:0;border-radius:12px;min-height:42px;min-width:72px;padding:0 12px;font:inherit;font-weight:600;font-size:15px;background:var(--fill);color:var(--ink)}
 .mbtn.si.on{background:var(--green);color:var(--ld10)}.mbtn.no.on{background:#c47a5a;color:#fff}
@@ -296,7 +297,7 @@ const S={ing:{},rec:{},menu:null,menuOk:false,compra:null,compraOk:false,week:''
 try{S.yo=localStorage.getItem('isla.yo')||''}catch(e){}
 const PN={isma:'Isma',carla:'Carla',ambos:'Los dos'};
 const ASIG=[['alternar','Por turnos (una semana cada uno)'],['isma','Siempre Isma'],['carla','Siempre Carla'],['ambos','Los dos']];
-const FREQ=[['semanal','Cada semana'],['quincenal','Cada dos semanas'],['mensual','Una vez al mes']];
+const FREQ=[['semanal','Cada semana'],['quincenal','Cada dos semanas'],['mensual','Una vez al mes'],['puntual','Una sola vez']];
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 let db=null,unsubW=[];
 
@@ -311,6 +312,9 @@ const dIdx=dk=>DAYS.findIndex(d=>d[0]===dk);
 const weekIdx=wk=>Math.round(parseYmd(wk).getTime()/864e5/7);
 function taskInst(wk){const wi=weekIdx(wk),mon=parseYmd(wk),out=[];
   for(const t of Object.values(S.tar)){if(t.activa===false)continue;
+    if(t.frecuencia==='puntual'){if(!t.fecha||ymd(monday(parseYmd(t.fecha)))!==wk)continue;
+      const who=t.asignado==='alternar'?(t.empieza||'isma'):(t.asignado||'ambos'),dk=t.diaFijo?DAYS[(parseYmd(t.fecha).getDay()+6)%7][0]:null;
+      out.push({t,dk,who,key:t.id+'|'+(dk||'sem')});continue}
     if(t.frecuencia==='quincenal'&&wi%2)continue;
     if(t.frecuencia==='mensual'&&mon.getDate()>7)continue;
     const turn=(t.frecuencia==='quincenal'?Math.floor(wi/2):wi)+(t.empieza==='carla'?1:0);
@@ -505,7 +509,8 @@ function habCard(){
 function nextBd(c){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let d=new Date(t0.getFullYear(),c.mes-1,c.dia);if(d<t0)d=new Date(t0.getFullYear()+1,c.mes-1,c.dia);return{d,days:Math.round((d-t0)/864e5),age:c.anio?d.getFullYear()-c.anio:null}}
 const bdays=()=>Object.values(S.cum).filter(c=>c.dia&&c.mes).map(c=>({c,...nextBd(c)})).sort((a,b)=>a.days-b.days);
 function cumList(){const bs=bdays();return bs.length?bs.map(b=>`<div class="bd"><span>${esc(b.c.nombre)} <span class="mut sm">${esc(b.c.dia)} de ${esc(MESES[b.c.mes-1])}${b.c.anio?' · '+esc(b.c.anio):''}${b.c.origen?' · Calendar':''}</span></span><button class="btn ico ghost" data-a="delc" data-id="${esc(b.c.id)}" aria-label="Borrar">✕</button></div>`).join(''):'<p class="mut">Aún no hay cumpleaños.</p>'}
-const tdesc=t=>[FREQ.find(f=>f[0]===t.frecuencia)?.[1]||'Cada semana',(t.dias&&t.dias.length)?[...t.dias].sort((a,b)=>dIdx(a)-dIdx(b)).map(d=>DAYS[dIdx(d)][1].slice(0,3).toLowerCase()).join(', '):'cualquier día',t.asignado==='alternar'?'por turnos':PN[t.asignado]||''].join(' · ');
+const fechaCorta=f=>{const d=parseYmd(f);return d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})};
+const tdesc=t=>t.frecuencia==='puntual'?['Una sola vez',t.fecha?(t.diaFijo?fechaCorta(t.fecha):'semana del '+fechaCorta(ymd(monday(parseYmd(t.fecha))))):'',t.asignado==='alternar'?PN[t.empieza]||'':PN[t.asignado]||''].filter(Boolean).join(' · '):[FREQ.find(f=>f[0]===t.frecuencia)?.[1]||'Cada semana',(t.dias&&t.dias.length)?[...t.dias].sort((a,b)=>dIdx(a)-dIdx(b)).map(d=>DAYS[dIdx(d)][1].slice(0,3).toLowerCase()).join(', '):'cualquier día',t.asignado==='alternar'?'por turnos':PN[t.asignado]||''].join(' · ');
 function whoNow(t){const wi=weekIdx(curWeek());const turn=(t.frecuencia==='quincenal'?Math.floor(wi/2):wi)+(t.empieza==='carla'?1:0);return turn%2?'carla':'isma'}
 function vHoy(){
   const now=new Date(),td=todayDk(),ds=now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}),hr=now.getHours();
@@ -543,20 +548,22 @@ function vTareas(){
     return `<section class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="who">${av(p)}${PN[p]}</span><b>${d}/${m.length}</b></div><div class="prog"><i style="width:${m.length?d/m.length*100:0}%"></i></div>${m.map(i=>tkRow(i,p)).join('')||'<p class="mut sm">Sin tareas esta semana.</p>'}</section>`};
   h+=`<div class="chips"><button class="chip${!S.yo?' on':''}" data-a="yoall">Todas</button>${['isma','carla'].map(p=>`<button class="chip${S.yo===p?' on':''}" data-a="yo" data-p="${p}">Solo ${PN[p]}</button>`).join('')}</div>`;
   h+=ins.length?`<div class="cols">${(S.yo?[S.yo,'ambos']:['isma','carla','ambos']).map(col).join('')}</div>`:'<div class="empty">No hay tareas esta semana. Crea la primera con “+ Tarea”.</div>';
-  const all=Object.values(S.tar).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  const all=Object.values(S.tar).filter(t=>t.frecuencia!=='puntual'||!t.fecha||ymd(monday(parseYmd(t.fecha)))>=curWeek()).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
   if(all.length)h+=`<h3 style="font-size:20px;margin:28px 0 8px">Todas las tareas</h3><div class="card">${all.map(t=>`<div class="bd"><button class="tn" style="background:none;border:0;padding:4px 0;text-align:left;font-weight:600" data-a="edt" data-id="${esc(t.id)}">${esc(t.nombre)}</button><span class="mut sm" style="text-align:right">${esc(tdesc(t))}</span></div>`).join('')}</div>`;
   return h;
 }
 function toggleTask(k,on){if(!S.hechasOk)return;const h={...S.hechas};if(on)h[k]={por:S.yo||'',t:Date.now()};else delete h[k];S.hechas=h;render();w(()=>db.doc('tareasHechas/'+S.week).set({hechas:h}))}
 function openTarea(id){
-  const t=id?S.tar[id]:{nombre:'',asignado:'alternar',empieza:'isma',frecuencia:'semanal',dias:[],notas:''};S.sheet={mode:'tar',id};const now=whoNow(t);
+  const t=id?S.tar[id]:{nombre:'',asignado:'alternar',empieza:'isma',frecuencia:'semanal',dias:[],notas:''};S.sheet={mode:'tar',id};const now=t.frecuencia==='puntual'?(t.empieza||'isma'):whoNow(t);
   show(`<form id="tf"><div class="ph"><button type="button" class="btn ico" data-a="close" aria-label="Cancelar">✕</button><button class="btn co">Guardar</button></div>
   <h2>${id?'Editar tarea':'Nueva tarea'}</h2>
   <label class="lbl" for="t-n">Tarea</label><input class="f" id="t-n" required value="${esc(t.nombre)}" placeholder="p. ej. Limpiar el baño">
   <label class="lbl" for="t-a">¿Quién la hace?</label><select class="f" id="t-a">${ASIG.map(([v,l])=>`<option value="${v}"${t.asignado===v?' selected':''}>${l}</option>`).join('')}</select>
-  <div id="t-ew"${t.asignado!=='alternar'?' hidden':''}><label class="lbl" for="t-e">Esta semana le toca a</label><select class="f" id="t-e">${['isma','carla'].map(p=>`<option value="${p}"${now===p?' selected':''}>${PN[p]}</option>`).join('')}</select></div>
+  <div id="t-ew"${t.asignado!=='alternar'?' hidden':''}><label class="lbl" for="t-e" id="t-el">${t.frecuencia==='puntual'?'Le toca a':'Esta semana le toca a'}</label><select class="f" id="t-e">${['isma','carla'].map(p=>`<option value="${p}"${now===p?' selected':''}>${PN[p]}</option>`).join('')}</select></div>
   <label class="lbl" for="t-f">Frecuencia</label><select class="f" id="t-f">${FREQ.map(([v,l])=>`<option value="${v}"${t.frecuencia===v?' selected':''}>${l}</option>`).join('')}</select>
-  <span class="lbl">Días · si no marcas ninguno, vale cualquier día de la semana</span><div class="chips" id="t-d">${DAYS.map(([dk,dn])=>`<button type="button" class="chip${(t.dias||[]).includes(dk)?' on':''}" data-a="tcat" data-c="${dk}">${dn.slice(0,3)}</button>`).join('')}</div>
+  <div id="t-pw"${t.frecuencia!=='puntual'?' hidden':''}><label class="lbl" for="t-fe">¿Cuándo?</label><input class="f" type="date" id="t-fe" value="${esc(t.fecha||ymd(new Date()))}">
+  <label class="ckl"><input type="checkbox" id="t-df"${t.frecuencia==='puntual'&&!t.diaFijo?' checked':''}> Cualquier día de esa semana</label></div>
+  <div id="t-rw"${t.frecuencia==='puntual'?' hidden':''}><span class="lbl">Días · si no marcas ninguno, vale cualquier día de la semana</span><div class="chips" id="t-d">${DAYS.map(([dk,dn])=>`<button type="button" class="chip${(t.dias||[]).includes(dk)?' on':''}" data-a="tcat" data-c="${dk}">${dn.slice(0,3)}</button>`).join('')}</div></div>
   <label class="lbl" for="t-o">Notas</label><textarea class="f" id="t-o" style="min-height:80px">${esc(t.notas||'')}</textarea>
   <div id="t-err" class="err"></div>
   ${id?`<button type="button" class="btn ghost" data-a="delt" data-id="${esc(id)}" style="margin-top:22px;color:var(--cink)">Borrar tarea</button>`:''}</form>`);
@@ -568,6 +575,8 @@ async function saveTarea(){
   const empieza=((sel==='carla'?1:0)-base%2+2)%2?'carla':'isma';
   const id=S.sheet.id||(slug(nombre)+'-'+Math.random().toString(36).slice(2,6));
   const data={nombre,asignado,empieza,frecuencia,dias,notas:$('#t-o').value.trim(),activa:true};
+  if(frecuencia==='puntual'){const f=$('#t-fe').value;if(!f){err.textContent='Elige el día o la semana.';return}
+    Object.assign(data,{fecha:f,diaFijo:!$('#t-df').checked,dias:[],empieza:asignado==='alternar'?sel:empieza})}
   if(await w(()=>db.doc('tareas/'+id).set(data))){S.tar[id]={id,...data};closeSheet();render()}else err.textContent='No se pudo guardar.';
 }
 function openCum(){S.sheet={mode:'cum'};
@@ -792,6 +801,7 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.dataset.a==='chk'){const c=clone(S.compra||{});c.marcados=c.marcados||{};if(t.checked)c.marcados[t.dataset.k]=true;else delete c.marcados[t.dataset.k];setCompra(c)}
   else if(t.dataset.a==='tchk')toggleTask(t.dataset.k,t.checked);
   else if(t.id==='t-a')$('#t-ew').hidden=t.value!=='alternar';
+  else if(t.id==='t-f'){const pu=t.value==='puntual';$('#t-pw').hidden=!pu;$('#t-rw').hidden=pu;$('#t-el').textContent=pu?'Le toca a':'Esta semana le toca a'}
   else if(t.dataset.a==='xchk'){const c=clone(S.compra||{});c.extras[+t.dataset.i].ok=t.checked;setCompra(c)}
 });
 document.addEventListener('input',e=>{const t=e.target;
