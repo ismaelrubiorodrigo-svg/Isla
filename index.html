@@ -672,6 +672,22 @@ async function doImport(){
   catch(e){console.error(e);m.textContent='Error al importar: '+(e.message||e)}
 }
 
+
+/* ---------- cargas de datos preparadas (seeds/*.json): recetas, ingredientes y menús ---------- */
+const SEEDS=['menu1'];
+async function applySeeds(){if(S.seedBusy||S.seedDone||!S.gotIng||!S.gotRec||!db)return;S.seedBusy=true;
+  try{const cfg=await db.doc('config/seeds').get();let applied=(cfg.exists&&cfg.data().aplicados)||[];
+    for(const name of SEEDS){const r=await fetch('seeds/'+name+'.json',{cache:'no-store'});if(!r.ok)continue;const sd=await r.json();if(applied.includes(sd.id))continue;
+      status('Añadiendo recetas y menú…');
+      const byName={};Object.values(S.ing).forEach(i=>{byName[norm(i.nombre)]=i.id});const map={};
+      for(const [id,i] of Object.entries(sd.ingredientes||{})){if(S.ing[id]){map[id]=id;continue}const ex=byName[norm(i.nombre)];if(ex){map[id]=ex;continue}await db.doc('ingredientes/'+id).set(i);map[id]=id}
+      for(const [id,rc] of Object.entries(sd.recetas||{})){if(S.rec[id])continue;await db.doc('recetas/'+id).set({...rc,ingredientes:rc.ingredientes.map(l=>({...l,ing:map[l.ing]||l.ing})),actualizado:Date.now()})}
+      for(const [wk,dias] of Object.entries(sd.menus||{})){const s=await db.doc('menu/'+wk).get();const cur=(s.exists&&s.data().dias)||{};const next={...cur};
+        for(const [dk,d] of Object.entries(dias))next[dk]={...(cur[dk]||{}),...d};await db.doc('menu/'+wk).set({dias:next,actualizado:Date.now()})}
+      applied=[...applied,sd.id];await db.doc('config/seeds').set({aplicados:applied,actualizado:Date.now()});status('Sincronizado')}
+    S.seedDone=true}
+  catch(e){console.error('seed',e)}finally{S.seedBusy=false}}
+
 /* ---------- hoja: detalle y edición ---------- */
 function show(html){$('#panel').innerHTML=html;$('#sheet').classList.add('on');$('#sheet').setAttribute('aria-hidden','false')}
 function closeSheet(){S.sheet=null;$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true')}
@@ -835,8 +851,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view===
   try{db=await window.ISLA_READY}catch(e){db=null}
   if(!db){status('Sin conexión');$('#view').innerHTML='<div class="empty">No se puede conectar con los datos. Revisa la conexión y recarga.</div>';return}
   const t=setTimeout(()=>status('Tarda en cargar… comprueba la conexión'),10000);
-  db.collection('ingredientes').onSnapshot(q=>{clearTimeout(t);const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.ing=o;S.gotIng=true;status('Sincronizado');if(!S.sheet||S.sheet.mode==='detail')render()},()=>status('Error al leer ingredientes'));
-  db.collection('recetas').onSnapshot(q=>{clearTimeout(t);const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.rec=o;S.gotRec=true;status('Sincronizado');render()},()=>status('Error al leer recetas'));
+  db.collection('ingredientes').onSnapshot(q=>{clearTimeout(t);const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.ing=o;S.gotIng=true;status('Sincronizado');applySeeds();if(!S.sheet||S.sheet.mode==='detail')render()},()=>status('Error al leer ingredientes'));
+  db.collection('recetas').onSnapshot(q=>{clearTimeout(t);const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.rec=o;S.gotRec=true;status('Sincronizado');applySeeds();render()},()=>status('Error al leer recetas'));
   db.collection('tareas').onSnapshot(q=>{const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.tar=o;S.gotTar=true;if(!S.sheet||S.sheet.mode!=='tar')render()},()=>status('Error al leer tareas'));
   db.collection('cumples').onSnapshot(q=>{const o={};q.docs.forEach(d=>{o[d.id]={id:d.id,...d.data()}});S.cum=o;S.gotCum=!q.metadata||!q.metadata.fromCache||q.docs.length>0;render();autoSync()},()=>status('Error al leer cumpleaños'));
   db.doc('config/escenas').onSnapshot(s=>{S.esc=(s.exists&&s.data().lista)||[];if(!S.sheet||S.sheet.mode!=='esc')render()},()=>{});

@@ -1,0 +1,1727 @@
+{
+ "id": "menu1-v1",
+ "ingredientes": {
+  "arroz-integral": {
+   "nombre": "Arroz integral",
+   "seccion": "Despensa",
+   "base": "g",
+   "unidades": {
+    "paquete": 1000
+   },
+   "kcal": 350,
+   "p": 7.5,
+   "hc": 72,
+   "g": 2.7,
+   "f": 3.5,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "judias-verdes": {
+   "nombre": "Judías verdes",
+   "seccion": "Frutería y verdura",
+   "base": "g",
+   "unidades": {},
+   "kcal": 31,
+   "p": 1.8,
+   "hc": 4,
+   "g": 0.2,
+   "f": 3.4,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "lubina": {
+   "nombre": "Lubina",
+   "seccion": "Pescadería",
+   "base": "g",
+   "unidades": {
+    "filete": 80
+   },
+   "kcal": 97,
+   "p": 18,
+   "hc": 0,
+   "g": 2.5,
+   "f": 0,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "atun-natural": {
+   "nombre": "Atún al natural en lata",
+   "seccion": "Despensa",
+   "base": "g",
+   "unidades": {
+    "lata": 52
+   },
+   "kcal": 106,
+   "p": 24,
+   "hc": 0,
+   "g": 1,
+   "f": 0,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "caldo-pollo": {
+   "nombre": "Caldo de pollo",
+   "seccion": "Despensa",
+   "base": "ml",
+   "unidades": {
+    "brik": 1000
+   },
+   "kcal": 5,
+   "p": 0.6,
+   "hc": 0.3,
+   "g": 0.2,
+   "f": 0,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "pan-integral": {
+   "nombre": "Pan integral",
+   "seccion": "Panadería",
+   "base": "g",
+   "unidades": {
+    "rebanada": 25
+   },
+   "kcal": 230,
+   "p": 9,
+   "hc": 41,
+   "g": 3,
+   "f": 7,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "biscotes-integrales": {
+   "nombre": "Biscotes integrales",
+   "seccion": "Panadería",
+   "base": "g",
+   "unidades": {
+    "unidad": 8
+   },
+   "kcal": 400,
+   "p": 13,
+   "hc": 68,
+   "g": 6,
+   "f": 10,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "frutos-secos-mix": {
+   "nombre": "Frutos secos naturales (mezcla)",
+   "seccion": "Despensa",
+   "base": "g",
+   "unidades": {},
+   "kcal": 600,
+   "p": 18,
+   "hc": 10,
+   "g": 52,
+   "f": 8,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "hummus": {
+   "nombre": "Hummus",
+   "seccion": "Despensa",
+   "base": "g",
+   "unidades": {
+    "tarrina": 240
+   },
+   "kcal": 250,
+   "p": 7,
+   "hc": 14,
+   "g": 18,
+   "f": 6,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "queso-cottage": {
+   "nombre": "Queso cottage",
+   "seccion": "Lácteos y huevos",
+   "base": "g",
+   "unidades": {
+    "tarrina": 200
+   },
+   "kcal": 98,
+   "p": 11,
+   "hc": 3.4,
+   "g": 4.3,
+   "f": 0,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "queso-tierno": {
+   "nombre": "Queso tierno",
+   "seccion": "Charcutería y quesos",
+   "base": "g",
+   "unidades": {},
+   "kcal": 330,
+   "p": 25,
+   "hc": 0.5,
+   "g": 25,
+   "f": 0,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "fruta": {
+   "nombre": "Fruta de temporada",
+   "seccion": "Frutería y verdura",
+   "base": "g",
+   "unidades": {
+    "unidad": 160
+   },
+   "kcal": 50,
+   "p": 0.6,
+   "hc": 11,
+   "g": 0.2,
+   "f": 2,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "cafe": {
+   "nombre": "Café",
+   "seccion": "Despensa",
+   "base": "g",
+   "unidades": {},
+   "kcal": 2,
+   "p": 0.1,
+   "hc": 0,
+   "g": 0,
+   "f": 0,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  }
+ },
+ "recetas": {
+  "m1-cafe-biscotes": {
+   "nombre": "Café con leche y biscotes integrales",
+   "categorias": [
+    "desayuno"
+   ],
+   "raciones": 2,
+   "tiempo": 5,
+   "ingredientes": [
+    {
+     "ing": "leche-desnatada",
+     "cant": 400,
+     "unidad": "ml"
+    },
+    {
+     "ing": "cafe",
+     "cant": 0,
+     "unidad": "al gusto"
+    },
+    {
+     "ing": "biscotes-integrales",
+     "cant": 60,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Café con 200 ml de leche desnatada por persona.\nAcompaña con 30 g de biscotes integrales por persona con un chorrito de AOVE (la ración diaria de aceite es 15-20 g por persona).",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-yogur-avena": {
+   "nombre": "Yogur con copos de avena y frutos secos",
+   "categorias": [
+    "desayuno"
+   ],
+   "raciones": 2,
+   "tiempo": 3,
+   "ingredientes": [
+    {
+     "ing": "yogur-natural",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "copos-de-avena",
+     "cant": 60,
+     "unidad": "g"
+    },
+    {
+     "ing": "frutos-secos-mix",
+     "cant": 40,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Yogur natural (120 ml) con 30 g de copos de avena o maíz sin azúcar y 20 g de frutos secos por persona.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-tostada-aguacate": {
+   "nombre": "Tostada integral con aguacate y tomate",
+   "categorias": [
+    "desayuno"
+   ],
+   "raciones": 2,
+   "tiempo": 5,
+   "ingredientes": [
+    {
+     "ing": "pan-integral",
+     "cant": 100,
+     "unidad": "g"
+    },
+    {
+     "ing": "aguacate",
+     "cant": 80,
+     "unidad": "g"
+    },
+    {
+     "ing": "tomate",
+     "cant": 120,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-tostada-jamon": {
+   "nombre": "Tostada integral con jamón serrano y tomate",
+   "categorias": [
+    "desayuno"
+   ],
+   "raciones": 2,
+   "tiempo": 5,
+   "ingredientes": [
+    {
+     "ing": "pan-integral",
+     "cant": 100,
+     "unidad": "g"
+    },
+    {
+     "ing": "jamon-serrano",
+     "cant": 60,
+     "unidad": "g"
+    },
+    {
+     "ing": "tomate",
+     "cant": 120,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-tostada-huevo": {
+   "nombre": "Tostada integral con huevo y tomate",
+   "categorias": [
+    "desayuno"
+   ],
+   "raciones": 2,
+   "tiempo": 5,
+   "ingredientes": [
+    {
+     "ing": "pan-integral",
+     "cant": 100,
+     "unidad": "g"
+    },
+    {
+     "ing": "huevo",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "tomate",
+     "cant": 120,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-tostada-queso-crema": {
+   "nombre": "Tostada integral con queso crema",
+   "categorias": [
+    "desayuno"
+   ],
+   "raciones": 2,
+   "tiempo": 5,
+   "ingredientes": [
+    {
+     "ing": "pan-integral",
+     "cant": 100,
+     "unidad": "g"
+    },
+    {
+     "ing": "queso-crema",
+     "cant": 50,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-tostada-hummus": {
+   "nombre": "Tostada integral con hummus",
+   "categorias": [
+    "desayuno"
+   ],
+   "raciones": 2,
+   "tiempo": 5,
+   "ingredientes": [
+    {
+     "ing": "pan-integral",
+     "cant": 100,
+     "unidad": "g"
+    },
+    {
+     "ing": "hummus",
+     "cant": 80,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-tostada-cottage": {
+   "nombre": "Tostada integral con queso cottage",
+   "categorias": [
+    "desayuno"
+   ],
+   "raciones": 2,
+   "tiempo": 5,
+   "ingredientes": [
+    {
+     "ing": "pan-integral",
+     "cant": 100,
+     "unidad": "g"
+    },
+    {
+     "ing": "queso-cottage",
+     "cant": 120,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-fruta": {
+   "nombre": "Fruta (1 pieza)",
+   "categorias": [
+    "merienda"
+   ],
+   "raciones": 2,
+   "tiempo": 1,
+   "ingredientes": [
+    {
+     "ing": "fruta",
+     "cant": 2,
+     "unidad": "unidad"
+    }
+   ],
+   "pasos": "Una pieza de fruta por persona (manzana, pera, naranja, mandarina…). Ver tabla de equivalentes del plan.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-pure-calabaza": {
+   "nombre": "Puré de calabaza",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 30,
+   "ingredientes": [
+    {
+     "ing": "calabaza",
+     "cant": 400,
+     "unidad": "g"
+    },
+    {
+     "ing": "patata",
+     "cant": 150,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Pocha la cebolla con el aceite.\nAñade la calabaza y la patata en dados, cubre con agua y cuece 20 min.\nTritura hasta que quede fino.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-lomo-pimientos": {
+   "nombre": "Lomo con pimientos",
+   "categorias": [
+    "segundo"
+   ],
+   "raciones": 2,
+   "tiempo": 20,
+   "ingredientes": [
+    {
+     "ing": "cerdo-magro",
+     "cant": 240,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-rojo",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "pimiento-verde",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "ajo",
+     "cant": 1,
+     "unidad": "diente"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Saltea los pimientos en tiras con el ajo.\nHaz los filetes de lomo a la plancha y sírvelos con los pimientos.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-ensalada-lechuga": {
+   "nombre": "Ensalada de lechuga",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 5,
+   "ingredientes": [
+    {
+     "ing": "lechuga",
+     "cant": 150,
+     "unidad": "g"
+    },
+    {
+     "ing": "tomate",
+     "cant": 150,
+     "unidad": "g"
+    },
+    {
+     "ing": "zanahoria",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Lechuga, tomate y zanahoria rallada aliñados con AOVE. Se puede cambiar por otras verduras al gusto (cebolla, pimiento, calabacín…).",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-ensalada-tomate": {
+   "nombre": "Ensalada de tomate",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 5,
+   "ingredientes": [
+    {
+     "ing": "tomate",
+     "cant": 300,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 0.25,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    },
+    {
+     "ing": "oregano",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Tomate en rodajas con un poco de cebolla, AOVE y orégano.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-noquis-tomate-huevo": {
+   "nombre": "Ñoquis con tomate y huevo",
+   "categorias": [
+    "segundo"
+   ],
+   "raciones": 2,
+   "tiempo": 20,
+   "ingredientes": [
+    {
+     "ing": "noquis",
+     "cant": 300,
+     "unidad": "g"
+    },
+    {
+     "ing": "tomate-triturado",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "huevo",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Cuece los ñoquis.\nSofríe el tomate triturado y mezcla.\nSirve con el huevo (cocido o a la plancha).",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-garbanzos-pimientos-huevo": {
+   "nombre": "Garbanzos con pimientos asados y huevo duro",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 15,
+   "ingredientes": [
+    {
+     "ing": "garbanzos-cocidos",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-rojo-asado",
+     "cant": 140,
+     "unidad": "g"
+    },
+    {
+     "ing": "huevo",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Saltea los garbanzos con los pimientos asados.\nSirve con huevo duro picado.\nAcompaña con ensalada.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-ensalada-garbanzos-atun-huevo": {
+   "nombre": "Ensalada de garbanzos con atún y huevo",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 15,
+   "ingredientes": [
+    {
+     "ing": "garbanzos-cocidos",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "atun-natural",
+     "cant": 2,
+     "unidad": "lata"
+    },
+    {
+     "ing": "huevo",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "tomate",
+     "cant": 150,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 0.25,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Mezcla los garbanzos con el atún escurrido, el huevo duro, el tomate y la cebolla picados. Aliña con AOVE.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-arroz-cubana": {
+   "nombre": "Arroz a la cubana",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 30,
+   "ingredientes": [
+    {
+     "ing": "arroz-integral",
+     "cant": 120,
+     "unidad": "g"
+    },
+    {
+     "ing": "tomate-triturado",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "huevo",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Cuece el arroz.\nSirve con tomate frito casero y un huevo a la plancha por persona.\nAcompaña con ensalada de lechuga.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-arroz-verduras-pollo": {
+   "nombre": "Arroz integral con verduras y pollo",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 35,
+   "ingredientes": [
+    {
+     "ing": "arroz-integral",
+     "cant": 120,
+     "unidad": "g"
+    },
+    {
+     "ing": "pechuga-de-pollo",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-rojo",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "calabacin",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Cuece el arroz integral.\nSaltea la cebolla, el pimiento y el calabacín con el pollo en dados.\nMezcla con el arroz.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-pasta-bolonesa": {
+   "nombre": "Pasta con boloñesa de ternera",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 30,
+   "ingredientes": [
+    {
+     "ing": "pasta-integral",
+     "cant": 120,
+     "unidad": "g"
+    },
+    {
+     "ing": "carne-picada-vacuno",
+     "cant": 220,
+     "unidad": "g"
+    },
+    {
+     "ing": "tomate-triturado",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "zanahoria",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Pocha la cebolla y la zanahoria picadas.\nAñade la carne picada de ternera y dórala.\nIncorpora el tomate y cocina 10 min.\nMezcla con la pasta cocida.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-lentejas-verduras": {
+   "nombre": "Lentejas estofadas con verduras",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 25,
+   "ingredientes": [
+    {
+     "ing": "lentejas-cocidas",
+     "cant": 250,
+     "unidad": "g"
+    },
+    {
+     "ing": "zanahoria",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "pimiento-verde",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "tomate-triturado",
+     "cant": 100,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimenton",
+     "cant": 0,
+     "unidad": "al gusto"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Sofríe la cebolla, el pimiento y la zanahoria.\nAñade el tomate y el pimentón.\nIncorpora las lentejas cocidas con un poco de agua o caldo y deja 10 min.",
+   "notas": "Las verduras se pueden cambiar por otras al gusto. Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-pollo-ajillo": {
+   "nombre": "Pechuga de pollo al ajillo",
+   "categorias": [
+    "segundo"
+   ],
+   "raciones": 2,
+   "tiempo": 15,
+   "ingredientes": [
+    {
+     "ing": "pechuga-de-pollo",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "ajo",
+     "cant": 2,
+     "unidad": "diente"
+    },
+    {
+     "ing": "perejil",
+     "cant": 0,
+     "unidad": "al gusto"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Dora el ajo laminado en el aceite.\nAñade la pechuga en dados y cocina hasta que esté hecha.\nTermina con perejil.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-judias-patatas": {
+   "nombre": "Judías verdes con patatas",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 25,
+   "ingredientes": [
+    {
+     "ing": "judias-verdes",
+     "cant": 300,
+     "unidad": "g"
+    },
+    {
+     "ing": "patata",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Cuece las judías verdes con la patata en dados unos 20 min.\nAliña con AOVE.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-salmon-cebolla": {
+   "nombre": "Salmón con cebolla",
+   "categorias": [
+    "segundo"
+   ],
+   "raciones": 2,
+   "tiempo": 20,
+   "ingredientes": [
+    {
+     "ing": "salmon",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Pocha la cebolla en juliana.\nHaz el salmón a la plancha o al horno y sírvelo sobre la cebolla.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-tortilla-calabacin-jamon": {
+   "nombre": "Tortilla de calabacín y jamón",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 20,
+   "ingredientes": [
+    {
+     "ing": "huevo",
+     "cant": 4,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "calabacin",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "jamon-cocido",
+     "cant": 56,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Pocha el calabacín en dados.\nAñade el jamón cocido picado y los huevos batidos y cuaja la tortilla.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-merluza-horno": {
+   "nombre": "Merluza al horno con patatas y cebolla",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 40,
+   "ingredientes": [
+    {
+     "ing": "merluza",
+     "cant": 320,
+     "unidad": "g"
+    },
+    {
+     "ing": "patata",
+     "cant": 300,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Hornea la patata y la cebolla en láminas 25 min a 200 °C.\nPon la merluza encima y hornea 10-12 min más.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-caldo-pollo": {
+   "nombre": "Caldo de pollo (taza)",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 5,
+   "ingredientes": [
+    {
+     "ing": "caldo-pollo",
+     "cant": 400,
+     "unidad": "ml"
+    }
+   ],
+   "pasos": "Una taza de 200 ml de caldo de pollo por persona.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-tosta-aguacate-huevo": {
+   "nombre": "Tosta de aguacate, tomate y huevo",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
+     "ing": "pan-integral",
+     "cant": 80,
+     "unidad": "g"
+    },
+    {
+     "ing": "aguacate",
+     "cant": 80,
+     "unidad": "g"
+    },
+    {
+     "ing": "tomate",
+     "cant": 150,
+     "unidad": "g"
+    },
+    {
+     "ing": "huevo",
+     "cant": 2,
+     "unidad": "unidad"
+    }
+   ],
+   "pasos": "Tuesta el pan, pon el aguacate machacado y el tomate en rodajas, y corona con un huevo (a la plancha o cocido).",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-ensalada-murciana": {
+   "nombre": "Ensalada murciana con atún y huevo duro",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 15,
+   "ingredientes": [
+    {
+     "ing": "tomate-triturado",
+     "cant": 300,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "atun-natural",
+     "cant": 2,
+     "unidad": "lata"
+    },
+    {
+     "ing": "huevo",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceitunas-negras",
+     "cant": 16,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Mezcla el tomate en conserva troceado con la cebolla picada.\nAñade el atún, el huevo duro y las aceitunas. Aliña con AOVE.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-lubina-pimientos-calabacin": {
+   "nombre": "Lubina con pimientos y calabacín",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 20,
+   "ingredientes": [
+    {
+     "ing": "lubina",
+     "cant": 240,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-rojo",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "calabacin",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Saltea el pimiento y el calabacín en tiras.\nHaz la lubina a la plancha y sírvela con las verduras.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-gambas-verduras": {
+   "nombre": "Gambas con verduras",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 15,
+   "ingredientes": [
+    {
+     "ing": "gambas",
+     "cant": 300,
+     "unidad": "g"
+    },
+    {
+     "ing": "calabacin",
+     "cant": 1,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "pimiento-rojo",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "ajo",
+     "cant": 1,
+     "unidad": "diente"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Saltea las verduras en tiras.\nAñade las gambas y el ajo al final, 2-3 min.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-sopa-fideos": {
+   "nombre": "Sopa de fideos",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
+     "ing": "caldo-pollo",
+     "cant": 600,
+     "unidad": "ml"
+    },
+    {
+     "ing": "pasta-seca",
+     "cant": 40,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Calienta el caldo y cuece los fideos 5 min.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-pizza-atun-fajitas": {
+   "nombre": "Pizza de atún con pan de fajitas",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 15,
+   "ingredientes": [
+    {
+     "ing": "tortilla-maiz",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "tomate-triturado",
+     "cant": 60,
+     "unidad": "g"
+    },
+    {
+     "ing": "atun-natural",
+     "cant": 1,
+     "unidad": "lata"
+    },
+    {
+     "ing": "queso-rallado",
+     "cant": 20,
+     "unidad": "g"
+    },
+    {
+     "ing": "oregano",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Unta la tortilla con tomate, reparte el atún y el queso rallado y hornea 8-10 min a 200 °C.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-tortilla-queso": {
+   "nombre": "Tortilla francesa de queso",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
+     "ing": "huevo",
+     "cant": 4,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "queso-tierno",
+     "cant": 30,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 5,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Bate los huevos, cuaja la tortilla y rellénala con el queso.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  },
+  "m1-crema-calabacin-cremosa": {
+   "nombre": "Crema de calabacín cremosa",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 25,
+   "ingredientes": [
+    {
+     "ing": "calabacin",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "patata",
+     "cant": 150,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 0.5,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "quesito",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 10,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Pocha la cebolla, añade el calabacín y la patata, cubre con agua y cuece 15 min.\nTritura con los quesitos.",
+   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+  }
+ },
+ "menus": {
+  "2026-12-21": {
+   "lun": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-pure-calabaza",
+      "n": 2
+     },
+     {
+      "r": "m1-lomo-pimientos",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-tomate",
+      "n": 2
+     },
+     {
+      "r": "m1-tortilla-calabacin-jamon",
+      "n": 2
+     }
+    ]
+   },
+   "mar": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-aguacate",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-ensalada-lechuga",
+      "n": 2
+     },
+     {
+      "r": "m1-noquis-tomate-huevo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-merluza-horno",
+      "n": 2
+     }
+    ]
+   },
+   "mie": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-ensalada-lechuga",
+      "n": 2
+     },
+     {
+      "r": "m1-garbanzos-pimientos-huevo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-caldo-pollo",
+      "n": 2
+     },
+     {
+      "r": "m1-tosta-aguacate-huevo",
+      "n": 2
+     }
+    ]
+   },
+   "jue": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-jamon",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-ensalada-lechuga",
+      "n": 2
+     },
+     {
+      "r": "m1-arroz-cubana",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-murciana",
+      "n": 2
+     }
+    ]
+   },
+   "vie": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-pasta-bolonesa",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-caldo-pollo",
+      "n": 2
+     },
+     {
+      "r": "m1-lubina-pimientos-calabacin",
+      "n": 2
+     }
+    ]
+   },
+   "sab": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-huevo",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-lentejas-verduras",
+      "n": 2
+     },
+     {
+      "r": "m1-pollo-ajillo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-sopa-fideos",
+      "n": 2
+     },
+     {
+      "r": "m1-pizza-atun-fajitas",
+      "n": 2
+     }
+    ]
+   },
+   "dom": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-judias-patatas",
+      "n": 2
+     },
+     {
+      "r": "m1-salmon-cebolla",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-tomate",
+      "n": 2
+     },
+     {
+      "r": "m1-tortilla-queso",
+      "n": 2
+     }
+    ]
+   }
+  },
+  "2026-12-28": {
+   "lun": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-pure-calabaza",
+      "n": 2
+     },
+     {
+      "r": "m1-lomo-pimientos",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-tomate",
+      "n": 2
+     },
+     {
+      "r": "m1-tortilla-calabacin-jamon",
+      "n": 2
+     }
+    ]
+   },
+   "mar": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-ensalada-lechuga",
+      "n": 2
+     },
+     {
+      "r": "m1-noquis-tomate-huevo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-merluza-horno",
+      "n": 2
+     }
+    ]
+   },
+   "mie": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-queso-crema",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-ensalada-garbanzos-atun-huevo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-caldo-pollo",
+      "n": 2
+     },
+     {
+      "r": "m1-tosta-aguacate-huevo",
+      "n": 2
+     }
+    ]
+   },
+   "jue": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-arroz-verduras-pollo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-murciana",
+      "n": 2
+     }
+    ]
+   },
+   "vie": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-hummus",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-pasta-bolonesa",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-caldo-pollo",
+      "n": 2
+     },
+     {
+      "r": "m1-gambas-verduras",
+      "n": 2
+     }
+    ]
+   },
+   "sab": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-lentejas-verduras",
+      "n": 2
+     },
+     {
+      "r": "m1-pollo-ajillo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-sopa-fideos",
+      "n": 2
+     },
+     {
+      "r": "m1-pizza-atun-fajitas",
+      "n": 2
+     }
+    ]
+   },
+   "dom": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-cottage",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-crema-calabacin-cremosa",
+      "n": 2
+     },
+     {
+      "r": "m1-salmon-cebolla",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-tomate",
+      "n": 2
+     },
+     {
+      "r": "m1-tortilla-queso",
+      "n": 2
+     }
+    ]
+   }
+  }
+ }
+}
