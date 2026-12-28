@@ -1,5 +1,6 @@
 {
- "id": "menu1-v1",
+ "id": "menu1-v2",
+ "reemplazar": true,
  "ingredientes": {
   "arroz-integral": {
    "nombre": "Arroz integral",
@@ -175,6 +176,96 @@
    "compra": "",
    "fuente": "Aprox. BEDCA/USDA"
   },
+  "pimiento-piquillo": {
+   "nombre": "Pimientos del piquillo en conserva",
+   "seccion": "Despensa",
+   "base": "g",
+   "unidades": {
+    "bote": 250
+   },
+   "kcal": 30,
+   "p": 1,
+   "hc": 5,
+   "g": 0.3,
+   "f": 2,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "salsa-tomate": {
+   "nombre": "Salsa de tomate (tomate frito)",
+   "seccion": "Despensa",
+   "base": "g",
+   "unidades": {
+    "brik": 350
+   },
+   "kcal": 75,
+   "p": 1.5,
+   "hc": 9,
+   "g": 3.6,
+   "f": 1.5,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "garbanzos-secos": {
+   "nombre": "Garbanzos secos",
+   "seccion": "Despensa",
+   "base": "g",
+   "unidades": {
+    "paquete": 1000
+   },
+   "kcal": 364,
+   "p": 19,
+   "hc": 61,
+   "g": 6,
+   "f": 15,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "lentejas-secas": {
+   "nombre": "Lentejas secas",
+   "seccion": "Despensa",
+   "base": "g",
+   "unidades": {
+    "paquete": 1000
+   },
+   "kcal": 353,
+   "p": 24,
+   "hc": 49,
+   "g": 1,
+   "f": 11,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "caldo-verduras": {
+   "nombre": "Caldo de verduras",
+   "seccion": "Despensa",
+   "base": "ml",
+   "unidades": {
+    "brik": 1000
+   },
+   "kcal": 8,
+   "p": 0.3,
+   "hc": 1.2,
+   "g": 0.2,
+   "f": 0,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
+  "laurel": {
+   "nombre": "Laurel",
+   "seccion": "Especias y hierbas",
+   "base": "g",
+   "unidades": {
+    "hoja": 0.2
+   },
+   "kcal": 313,
+   "p": 7.6,
+   "hc": 75,
+   "g": 8.4,
+   "f": 26,
+   "compra": "",
+   "fuente": "Aprox. BEDCA/USDA"
+  },
   "cafe": {
    "nombre": "Café",
    "seccion": "Despensa",
@@ -212,15 +303,10 @@
      "ing": "biscotes-integrales",
      "cant": 60,
      "unidad": "g"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
     }
    ],
-   "pasos": "Café con 200 ml de leche desnatada por persona.\nAcompaña con 30 g de biscotes integrales por persona con un chorrito de AOVE (la ración diaria de aceite es 15-20 g por persona).",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Café con 200 ml de leche desnatada.\nAcompaña con 30 g de biscotes integrales y un chorrito de AOVE.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
   "m1-yogur-avena": {
    "nombre": "Yogur con copos de avena y frutos secos",
@@ -232,8 +318,8 @@
    "ingredientes": [
     {
      "ing": "yogur-natural",
-     "cant": 2,
-     "unidad": "unidad"
+     "cant": 240,
+     "unidad": "g"
     },
     {
      "ing": "copos-de-avena",
@@ -246,8 +332,8 @@
      "unidad": "g"
     }
    ],
-   "pasos": "Yogur natural (120 ml) con 30 g de copos de avena o maíz sin azúcar y 20 g de frutos secos por persona.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Yogur natural (120 ml) con 30 g de copos de avena o maíz sin azúcar y 20 g de frutos secos.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
   "m1-tostada-aguacate": {
    "nombre": "Tostada integral con aguacate y tomate",
@@ -273,8 +359,8 @@
      "unidad": "g"
     }
    ],
-   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Tuesta 50 g de pan integral y pon el acompañamiento por encima.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
   "m1-tostada-jamon": {
    "nombre": "Tostada integral con jamón serrano y tomate",
@@ -300,8 +386,8 @@
      "unidad": "g"
     }
    ],
-   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Tuesta 50 g de pan integral y pon el acompañamiento por encima.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
   "m1-tostada-huevo": {
    "nombre": "Tostada integral con huevo y tomate",
@@ -327,8 +413,8 @@
      "unidad": "g"
     }
    ],
-   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Tuesta 50 g de pan integral y pon el acompañamiento por encima.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
   "m1-tostada-queso-crema": {
    "nombre": "Tostada integral con queso crema",
@@ -349,8 +435,8 @@
      "unidad": "g"
     }
    ],
-   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Tuesta 50 g de pan integral y pon el acompañamiento por encima.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
   "m1-tostada-hummus": {
    "nombre": "Tostada integral con hummus",
@@ -371,8 +457,8 @@
      "unidad": "g"
     }
    ],
-   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Tuesta 50 g de pan integral y pon el acompañamiento por encima.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
   "m1-tostada-cottage": {
    "nombre": "Tostada integral con queso cottage",
@@ -393,8 +479,8 @@
      "unidad": "g"
     }
    ],
-   "pasos": "Tuesta 50 g de pan integral por persona y pon el acompañamiento por encima.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Tuesta 50 g de pan integral y pon el acompañamiento por encima.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
   "m1-fruta": {
    "nombre": "Fruta (1 pieza)",
@@ -410,560 +496,8 @@
      "unidad": "unidad"
     }
    ],
-   "pasos": "Una pieza de fruta por persona (manzana, pera, naranja, mandarina…). Ver tabla de equivalentes del plan.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-pure-calabaza": {
-   "nombre": "Puré de calabaza",
-   "categorias": [
-    "primero"
-   ],
-   "raciones": 2,
-   "tiempo": 30,
-   "ingredientes": [
-    {
-     "ing": "calabaza",
-     "cant": 400,
-     "unidad": "g"
-    },
-    {
-     "ing": "patata",
-     "cant": 150,
-     "unidad": "g"
-    },
-    {
-     "ing": "cebolla",
-     "cant": 0.5,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Pocha la cebolla con el aceite.\nAñade la calabaza y la patata en dados, cubre con agua y cuece 20 min.\nTritura hasta que quede fino.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-lomo-pimientos": {
-   "nombre": "Lomo con pimientos",
-   "categorias": [
-    "segundo"
-   ],
-   "raciones": 2,
-   "tiempo": 20,
-   "ingredientes": [
-    {
-     "ing": "cerdo-magro",
-     "cant": 240,
-     "unidad": "g"
-    },
-    {
-     "ing": "pimiento-rojo",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "pimiento-verde",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "ajo",
-     "cant": 1,
-     "unidad": "diente"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Saltea los pimientos en tiras con el ajo.\nHaz los filetes de lomo a la plancha y sírvelos con los pimientos.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-ensalada-lechuga": {
-   "nombre": "Ensalada de lechuga",
-   "categorias": [
-    "primero"
-   ],
-   "raciones": 2,
-   "tiempo": 5,
-   "ingredientes": [
-    {
-     "ing": "lechuga",
-     "cant": 150,
-     "unidad": "g"
-    },
-    {
-     "ing": "tomate",
-     "cant": 150,
-     "unidad": "g"
-    },
-    {
-     "ing": "zanahoria",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Lechuga, tomate y zanahoria rallada aliñados con AOVE. Se puede cambiar por otras verduras al gusto (cebolla, pimiento, calabacín…).",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-ensalada-tomate": {
-   "nombre": "Ensalada de tomate",
-   "categorias": [
-    "primero"
-   ],
-   "raciones": 2,
-   "tiempo": 5,
-   "ingredientes": [
-    {
-     "ing": "tomate",
-     "cant": 300,
-     "unidad": "g"
-    },
-    {
-     "ing": "cebolla",
-     "cant": 0.25,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    },
-    {
-     "ing": "oregano",
-     "cant": 0,
-     "unidad": "al gusto"
-    }
-   ],
-   "pasos": "Tomate en rodajas con un poco de cebolla, AOVE y orégano.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-noquis-tomate-huevo": {
-   "nombre": "Ñoquis con tomate y huevo",
-   "categorias": [
-    "segundo"
-   ],
-   "raciones": 2,
-   "tiempo": 20,
-   "ingredientes": [
-    {
-     "ing": "noquis",
-     "cant": 300,
-     "unidad": "g"
-    },
-    {
-     "ing": "tomate-triturado",
-     "cant": 200,
-     "unidad": "g"
-    },
-    {
-     "ing": "huevo",
-     "cant": 2,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Cuece los ñoquis.\nSofríe el tomate triturado y mezcla.\nSirve con el huevo (cocido o a la plancha).",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-garbanzos-pimientos-huevo": {
-   "nombre": "Garbanzos con pimientos asados y huevo duro",
-   "categorias": [
-    "plato único"
-   ],
-   "raciones": 2,
-   "tiempo": 15,
-   "ingredientes": [
-    {
-     "ing": "garbanzos-cocidos",
-     "cant": 200,
-     "unidad": "g"
-    },
-    {
-     "ing": "pimiento-rojo-asado",
-     "cant": 140,
-     "unidad": "g"
-    },
-    {
-     "ing": "huevo",
-     "cant": 2,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Saltea los garbanzos con los pimientos asados.\nSirve con huevo duro picado.\nAcompaña con ensalada.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-ensalada-garbanzos-atun-huevo": {
-   "nombre": "Ensalada de garbanzos con atún y huevo",
-   "categorias": [
-    "plato único"
-   ],
-   "raciones": 2,
-   "tiempo": 15,
-   "ingredientes": [
-    {
-     "ing": "garbanzos-cocidos",
-     "cant": 200,
-     "unidad": "g"
-    },
-    {
-     "ing": "atun-natural",
-     "cant": 2,
-     "unidad": "lata"
-    },
-    {
-     "ing": "huevo",
-     "cant": 2,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "tomate",
-     "cant": 150,
-     "unidad": "g"
-    },
-    {
-     "ing": "cebolla",
-     "cant": 0.25,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Mezcla los garbanzos con el atún escurrido, el huevo duro, el tomate y la cebolla picados. Aliña con AOVE.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-arroz-cubana": {
-   "nombre": "Arroz a la cubana",
-   "categorias": [
-    "plato único"
-   ],
-   "raciones": 2,
-   "tiempo": 30,
-   "ingredientes": [
-    {
-     "ing": "arroz-integral",
-     "cant": 120,
-     "unidad": "g"
-    },
-    {
-     "ing": "tomate-triturado",
-     "cant": 200,
-     "unidad": "g"
-    },
-    {
-     "ing": "huevo",
-     "cant": 2,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Cuece el arroz.\nSirve con tomate frito casero y un huevo a la plancha por persona.\nAcompaña con ensalada de lechuga.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-arroz-verduras-pollo": {
-   "nombre": "Arroz integral con verduras y pollo",
-   "categorias": [
-    "plato único"
-   ],
-   "raciones": 2,
-   "tiempo": 35,
-   "ingredientes": [
-    {
-     "ing": "arroz-integral",
-     "cant": 120,
-     "unidad": "g"
-    },
-    {
-     "ing": "pechuga-de-pollo",
-     "cant": 200,
-     "unidad": "g"
-    },
-    {
-     "ing": "pimiento-rojo",
-     "cant": 0.5,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "calabacin",
-     "cant": 0.5,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "cebolla",
-     "cant": 0.5,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Cuece el arroz integral.\nSaltea la cebolla, el pimiento y el calabacín con el pollo en dados.\nMezcla con el arroz.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-pasta-bolonesa": {
-   "nombre": "Pasta con boloñesa de ternera",
-   "categorias": [
-    "plato único"
-   ],
-   "raciones": 2,
-   "tiempo": 30,
-   "ingredientes": [
-    {
-     "ing": "pasta-integral",
-     "cant": 120,
-     "unidad": "g"
-    },
-    {
-     "ing": "carne-picada-vacuno",
-     "cant": 220,
-     "unidad": "g"
-    },
-    {
-     "ing": "tomate-triturado",
-     "cant": 200,
-     "unidad": "g"
-    },
-    {
-     "ing": "cebolla",
-     "cant": 0.5,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "zanahoria",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Pocha la cebolla y la zanahoria picadas.\nAñade la carne picada de ternera y dórala.\nIncorpora el tomate y cocina 10 min.\nMezcla con la pasta cocida.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-lentejas-verduras": {
-   "nombre": "Lentejas estofadas con verduras",
-   "categorias": [
-    "primero"
-   ],
-   "raciones": 2,
-   "tiempo": 25,
-   "ingredientes": [
-    {
-     "ing": "lentejas-cocidas",
-     "cant": 250,
-     "unidad": "g"
-    },
-    {
-     "ing": "zanahoria",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "cebolla",
-     "cant": 0.5,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "pimiento-verde",
-     "cant": 0.5,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "tomate-triturado",
-     "cant": 100,
-     "unidad": "g"
-    },
-    {
-     "ing": "pimenton",
-     "cant": 0,
-     "unidad": "al gusto"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Sofríe la cebolla, el pimiento y la zanahoria.\nAñade el tomate y el pimentón.\nIncorpora las lentejas cocidas con un poco de agua o caldo y deja 10 min.",
-   "notas": "Las verduras se pueden cambiar por otras al gusto. Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-pollo-ajillo": {
-   "nombre": "Pechuga de pollo al ajillo",
-   "categorias": [
-    "segundo"
-   ],
-   "raciones": 2,
-   "tiempo": 15,
-   "ingredientes": [
-    {
-     "ing": "pechuga-de-pollo",
-     "cant": 200,
-     "unidad": "g"
-    },
-    {
-     "ing": "ajo",
-     "cant": 2,
-     "unidad": "diente"
-    },
-    {
-     "ing": "perejil",
-     "cant": 0,
-     "unidad": "al gusto"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Dora el ajo laminado en el aceite.\nAñade la pechuga en dados y cocina hasta que esté hecha.\nTermina con perejil.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-judias-patatas": {
-   "nombre": "Judías verdes con patatas",
-   "categorias": [
-    "primero"
-   ],
-   "raciones": 2,
-   "tiempo": 25,
-   "ingredientes": [
-    {
-     "ing": "judias-verdes",
-     "cant": 300,
-     "unidad": "g"
-    },
-    {
-     "ing": "patata",
-     "cant": 200,
-     "unidad": "g"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Cuece las judías verdes con la patata en dados unos 20 min.\nAliña con AOVE.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-salmon-cebolla": {
-   "nombre": "Salmón con cebolla",
-   "categorias": [
-    "segundo"
-   ],
-   "raciones": 2,
-   "tiempo": 20,
-   "ingredientes": [
-    {
-     "ing": "salmon",
-     "cant": 200,
-     "unidad": "g"
-    },
-    {
-     "ing": "cebolla",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Pocha la cebolla en juliana.\nHaz el salmón a la plancha o al horno y sírvelo sobre la cebolla.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-tortilla-calabacin-jamon": {
-   "nombre": "Tortilla de calabacín y jamón",
-   "categorias": [
-    "cena"
-   ],
-   "raciones": 2,
-   "tiempo": 20,
-   "ingredientes": [
-    {
-     "ing": "huevo",
-     "cant": 4,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "calabacin",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "jamon-cocido",
-     "cant": 56,
-     "unidad": "g"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Pocha el calabacín en dados.\nAñade el jamón cocido picado y los huevos batidos y cuaja la tortilla.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-merluza-horno": {
-   "nombre": "Merluza al horno con patatas y cebolla",
-   "categorias": [
-    "cena"
-   ],
-   "raciones": 2,
-   "tiempo": 40,
-   "ingredientes": [
-    {
-     "ing": "merluza",
-     "cant": 320,
-     "unidad": "g"
-    },
-    {
-     "ing": "patata",
-     "cant": 300,
-     "unidad": "g"
-    },
-    {
-     "ing": "cebolla",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Hornea la patata y la cebolla en láminas 25 min a 200 °C.\nPon la merluza encima y hornea 10-12 min más.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Una pieza de fruta (manzana, pera, naranja, mandarina…). Ver tabla de equivalentes del plan.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
   "m1-caldo-pollo": {
    "nombre": "Caldo de pollo (taza)",
@@ -979,11 +513,102 @@
      "unidad": "ml"
     }
    ],
-   "pasos": "Una taza de 200 ml de caldo de pollo por persona.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Una taza de 200 ml de caldo de pollo.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
-  "m1-tosta-aguacate-huevo": {
-   "nombre": "Tosta de aguacate, tomate y huevo",
+  "m1-pure-calabaza": {
+   "nombre": "Puré de calabaza",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 20,
+   "ingredientes": [
+    {
+     "ing": "calabaza",
+     "cant": 464,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 70,
+     "unidad": "g"
+    },
+    {
+     "ing": "ajo",
+     "cant": 6,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Sofríe la cebolla y el ajo en el aceite 3-4 min.\nAñade la calabaza y cubre con agua o caldo. Cocina 20 min hasta que esté blanda.\nTritura, ajusta de sal y pimienta, y sirve caliente.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-lomo-pimientos": {
+   "nombre": "Lomo con pimientos del piquillo",
+   "categorias": [
+    "segundo"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
+     "ing": "cerdo-magro",
+     "cant": 240,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-piquillo",
+     "cant": 140,
+     "unidad": "g"
+    },
+    {
+     "ing": "ajo",
+     "cant": 5.6,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Dora el ajo laminado.\nHaz los filetes de lomo a la plancha y sírvelos con los pimientos del piquillo salteados.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-ensalada-tomate": {
+   "nombre": "Ensalada de tomate",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
+     "ing": "tomate",
+     "cant": 124,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 70,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Cortar el tomate y la cebolla y aliñar al gusto.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-tortilla-calabacin-jamon": {
+   "nombre": "Tortilla de calabacín y jamón de york",
    "categorias": [
     "cena"
    ],
@@ -991,46 +616,189 @@
    "tiempo": 10,
    "ingredientes": [
     {
-     "ing": "pan-integral",
-     "cant": 80,
+     "ing": "calabacin",
+     "cant": 236,
      "unidad": "g"
     },
     {
-     "ing": "aguacate",
-     "cant": 80,
+     "ing": "cebolla",
+     "cant": 70,
      "unidad": "g"
     },
     {
-     "ing": "tomate",
-     "cant": 150,
+     "ing": "jamon-cocido",
+     "cant": 56,
+     "unidad": "g"
+    },
+    {
+     "ing": "huevo",
+     "cant": 4,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Corta el calabacín y la cebolla en dados muy pequeños y cocínalos 10-15 min hasta que estén tiernos.\nCorta el jamón de york en tiras o daditos y añádelo a los huevos batidos.\nIncorpora el calabacín y la cebolla, salpimienta y mezcla.\nCuaja la tortilla en una sartén antiadherente con unas gotas de aceite, un par de minutos a fuego lento.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-ensalada-lechuga": {
+   "nombre": "Ensalada de lechuga y cebolla",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
+     "ing": "lechuga",
+     "cant": 144,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 70,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Lavar y cortar las verduras, aliñar al gusto.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-noquis-tomate-huevo": {
+   "nombre": "Ñoquis con tomate y huevo",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 20,
+   "ingredientes": [
+    {
+     "ing": "cebolla",
+     "cant": 28,
+     "unidad": "g"
+    },
+    {
+     "ing": "ajo",
+     "cant": 5.6,
+     "unidad": "g"
+    },
+    {
+     "ing": "noquis",
+     "cant": 300,
      "unidad": "g"
     },
     {
      "ing": "huevo",
      "cant": 2,
      "unidad": "unidad"
+    },
+    {
+     "ing": "salsa-tomate",
+     "cant": 245.0,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
     }
    ],
-   "pasos": "Tuesta el pan, pon el aguacate machacado y el tomate en rodajas, y corona con un huevo (a la plancha o cocido).",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Pela y corta la cebolla; lamina el ajo.\nPocha la cebolla y el ajo en una cazuela con AOVE.\nIncorpora la salsa de tomate, los ñoquis previamente cocidos y el huevo (a la plancha, hervido…).",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
-  "m1-ensalada-murciana": {
-   "nombre": "Ensalada murciana con atún y huevo duro",
+  "m1-merluza-horno": {
+   "nombre": "Merluza al horno con patatas panaderas y cebolla",
    "categorias": [
     "cena"
    ],
    "raciones": 2,
-   "tiempo": 15,
+   "tiempo": 40,
    "ingredientes": [
     {
-     "ing": "tomate-triturado",
-     "cant": 300,
+     "ing": "merluza",
+     "cant": 320,
+     "unidad": "g"
+    },
+    {
+     "ing": "patata",
+     "cant": 150,
      "unidad": "g"
     },
     {
      "ing": "cebolla",
-     "cant": 0.5,
+     "cant": 70,
+     "unidad": "g"
+    },
+    {
+     "ing": "perejil",
+     "cant": 6,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Precalienta el horno a 160 °C. Pela las patatas, córtalas en rodajas finas y déjalas en remojo. Corta la cebolla en lunas finitas y mézclalas con las patatas escurridas.\nEn la bandeja echa un chorrito de aceite y pon las patatas y la cebolla. Hornea 10 min, dales la vuelta y otros 10 min.\nColoca los lomos de merluza encima con la piel hacia abajo, con hierbas, sal y aceite. Sube a 200 °C y hornea 10 min.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-garbanzos-pimientos-huevo": {
+   "nombre": "Garbanzos salteados con pimientos asados y huevo duro",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
+     "ing": "garbanzos-secos",
+     "cant": 80,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-rojo",
+     "cant": 184,
+     "unidad": "g"
+    },
+    {
+     "ing": "huevo",
+     "cant": 4,
      "unidad": "unidad"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 42,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Cocina los garbanzos y mézclalos con los pimientos rojos asados (pueden ser de bote), la cebolla troceada y el huevo duro.\nSe puede tomar caliente o frío.",
+   "notas": "40 g de garbanzos en crudo por persona (unos 100 g cocidos). Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-ensalada-garbanzos-atun-huevo": {
+   "nombre": "Ensalada de garbanzos, atún y huevo",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
+     "ing": "garbanzos-secos",
+     "cant": 80,
+     "unidad": "g"
     },
     {
      "ing": "atun-natural",
@@ -1043,95 +811,31 @@
      "unidad": "unidad"
     },
     {
-     "ing": "aceitunas-negras",
-     "cant": 16,
-     "unidad": "g"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Mezcla el tomate en conserva troceado con la cebolla picada.\nAñade el atún, el huevo duro y las aceitunas. Aliña con AOVE.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-lubina-pimientos-calabacin": {
-   "nombre": "Lubina con pimientos y calabacín",
-   "categorias": [
-    "cena"
-   ],
-   "raciones": 2,
-   "tiempo": 20,
-   "ingredientes": [
-    {
-     "ing": "lubina",
-     "cant": 240,
-     "unidad": "g"
-    },
-    {
-     "ing": "pimiento-rojo",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "calabacin",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Saltea el pimiento y el calabacín en tiras.\nHaz la lubina a la plancha y sírvela con las verduras.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-gambas-verduras": {
-   "nombre": "Gambas con verduras",
-   "categorias": [
-    "cena"
-   ],
-   "raciones": 2,
-   "tiempo": 15,
-   "ingredientes": [
-    {
-     "ing": "gambas",
-     "cant": 300,
-     "unidad": "g"
-    },
-    {
-     "ing": "calabacin",
-     "cant": 1,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "pimiento-rojo",
-     "cant": 0.5,
-     "unidad": "unidad"
-    },
-    {
      "ing": "cebolla",
-     "cant": 0.5,
-     "unidad": "unidad"
+     "cant": 24,
+     "unidad": "g"
     },
     {
-     "ing": "ajo",
-     "cant": 1,
-     "unidad": "diente"
+     "ing": "lechuga",
+     "cant": 96,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimienta",
+     "cant": 0,
+     "unidad": "al gusto"
     },
     {
      "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
+     "cant": 0,
+     "unidad": "al gusto"
     }
    ],
-   "pasos": "Saltea las verduras en tiras.\nAñade las gambas y el ajo al final, 2-3 min.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Mezcla en un bol los garbanzos, el atún, el huevo duro, la cebolla en rodajas finas y la lechuga (u otra hoja verde: canónigos, espinacas…).\nHaz una vinagreta con aceite, vinagre, sal y pimienta y aliña.",
+   "notas": "40 g de garbanzos en crudo por persona (unos 100 g cocidos). Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
-  "m1-sopa-fideos": {
-   "nombre": "Sopa de fideos",
+  "m1-tosta-aguacate-huevo": {
+   "nombre": "Tosta de tomate, aguacate y huevo",
    "categorias": [
     "cena"
    ],
@@ -1139,21 +843,367 @@
    "tiempo": 10,
    "ingredientes": [
     {
-     "ing": "caldo-pollo",
-     "cant": 600,
-     "unidad": "ml"
+     "ing": "pan-integral",
+     "cant": 80,
+     "unidad": "g"
     },
     {
-     "ing": "pasta-seca",
-     "cant": 40,
+     "ing": "tomate-cherry",
+     "cant": 150,
+     "unidad": "g"
+    },
+    {
+     "ing": "huevo",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "aguacate",
+     "cant": 54,
      "unidad": "g"
     }
    ],
-   "pasos": "Calienta el caldo y cuece los fideos 5 min.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Tuesta el pan integral y añade por encima el aguacate, el huevo y el tomate.\nEl aguacate se puede sustituir por guacamole.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
-  "m1-pizza-atun-fajitas": {
-   "nombre": "Pizza de atún con pan de fajitas",
+  "m1-arroz-cubana": {
+   "nombre": "Arroz a la cubana",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 20,
+   "ingredientes": [
+    {
+     "ing": "arroz-integral",
+     "cant": 120,
+     "unidad": "g"
+    },
+    {
+     "ing": "huevo",
+     "cant": 4,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "tomate-triturado",
+     "cant": 120,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimienta",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Hierve el arroz.\nCuando el tomate esté listo, añade el huevo encima y tapa hasta que cuaje.\nSirve el arroz con el huevo y el tomate.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-arroz-verduras-pollo": {
+   "nombre": "Arroz integral con pollo y verduras",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 30,
+   "ingredientes": [
+    {
+     "ing": "ajo",
+     "cant": 5.6,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 70,
+     "unidad": "g"
+    },
+    {
+     "ing": "calabacin",
+     "cant": 226,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-rojo",
+     "cant": 148,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-verde",
+     "cant": 148,
+     "unidad": "g"
+    },
+    {
+     "ing": "tomate",
+     "cant": 124,
+     "unidad": "g"
+    },
+    {
+     "ing": "pechuga-de-pollo",
+     "cant": 196,
+     "unidad": "g"
+    },
+    {
+     "ing": "arroz-integral",
+     "cant": 120,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Pica el ajo, la cebolla, el calabacín y los pimientos muy finos.\nEscalda el tomate, pélalo y trocéalo.\nSofríe las verduras 10 min a fuego fuerte; añade el tomate cuando estén pochadas.\nAñade el pollo troceado y el arroz, remueve para que absorba el sabor y cocina 5 min.\nAñade caldo (2,5 partes por cada parte de arroz), rectifica con agua y deja reposar 10 min al final.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-ensalada-murciana": {
+   "nombre": "Ensalada murciana",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 18,
+   "ingredientes": [
+    {
+     "ing": "tomate",
+     "cant": 182,
+     "unidad": "g"
+    },
+    {
+     "ing": "huevo",
+     "cant": 2,
+     "unidad": "unidad"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 5.0,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceitunas-negras",
+     "cant": 33.6,
+     "unidad": "g"
+    },
+    {
+     "ing": "atun-natural",
+     "cant": 2,
+     "unidad": "lata"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Cuece el huevo 10 min, enfríalo y pélalo.\nCorta la cebolleta en juliana fina.\nTrocea los tomates (pueden ser enteros de lata).\nEscurre el atún.\nMezcla todo con el aceite y la sal.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-pasta-bolonesa": {
+   "nombre": "Pasta con boloñesa de ternera",
+   "categorias": [
+    "plato único"
+   ],
+   "raciones": 2,
+   "tiempo": 30,
+   "ingredientes": [
+    {
+     "ing": "ajo",
+     "cant": 1.2,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 42,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-rojo",
+     "cant": 238,
+     "unidad": "g"
+    },
+    {
+     "ing": "carne-picada-vacuno",
+     "cant": 226,
+     "unidad": "g"
+    },
+    {
+     "ing": "pasta-integral",
+     "cant": 120,
+     "unidad": "g"
+    },
+    {
+     "ing": "tomate-triturado",
+     "cant": 72.6,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Pica el ajo y la cebolla y trocea el pimiento.\nSalpimienta la carne picada.\nDora el ajo en una sartén con aceite, añade la cebolla y el pimiento y saltea 5 min.\nAñade la carne picada y el tomate y cocina unos minutos. Mezcla con la pasta cocida.",
+   "notas": "Ternera magra picada (113 g por persona). Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-lubina-pimientos-calabacin": {
+   "nombre": "Lubina al horno con pimientos y calabacín",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 30,
+   "ingredientes": [
+    {
+     "ing": "pimiento-rojo",
+     "cant": 148,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-verde",
+     "cant": 148,
+     "unidad": "g"
+    },
+    {
+     "ing": "calabacin",
+     "cant": 113.0,
+     "unidad": "g"
+    },
+    {
+     "ing": "lubina",
+     "cant": 240,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 70,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Precalienta el horno a 180 °C. Corta los pimientos, el calabacín y la cebolla en cuadraditos pequeños.\nEn una bandeja con un chorrito de aceite y sal, coloca la lubina con la piel hacia abajo y salpimienta. Pon las verduras en una esquina.\nHornea unos 15 min.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-gambas-verduras": {
+   "nombre": "Salteado de gambas con verduras",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 20,
+   "ingredientes": [
+    {
+     "ing": "gambas",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-rojo",
+     "cant": 148,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-verde",
+     "cant": 148,
+     "unidad": "g"
+    },
+    {
+     "ing": "calabacin",
+     "cant": 236,
+     "unidad": "g"
+    },
+    {
+     "ing": "zanahoria",
+     "cant": 122,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Saltea las verduras troceadas y añade las gambas al final, 2-3 min.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-lentejas-verduras": {
+   "nombre": "Lentejas estofadas con verduras",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 30,
+   "ingredientes": [
+    {
+     "ing": "zanahoria",
+     "cant": 122,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 70,
+     "unidad": "g"
+    },
+    {
+     "ing": "lentejas-secas",
+     "cant": 80,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimiento-rojo",
+     "cant": 148,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Sofríe las verduras.\nAñade las lentejas y agua y cocina hasta que estén tiernas.",
+   "notas": "40 g de lentejas en crudo por persona. Las verduras se pueden cambiar por otras al gusto. Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-pollo-ajillo": {
+   "nombre": "Pechuga de pollo al ajillo",
+   "categorias": [
+    "segundo"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
+     "ing": "pechuga-de-pollo",
+     "cant": 196,
+     "unidad": "g"
+    },
+    {
+     "ing": "laurel",
+     "cant": 0,
+     "unidad": "al gusto"
+    },
+    {
+     "ing": "ajo",
+     "cant": 5.6,
+     "unidad": "g"
+    },
+    {
+     "ing": "perejil",
+     "cant": 3.2,
+     "unidad": "g"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Salpimienta los filetes de pollo.\nEn una sartén antiadherente con aceite y laurel, saltea los ajos laminados hasta que tomen color y retíralos.\nEn ese aceite dora los filetes por las dos caras sin que se hagan demasiado.\nVuelve a poner los ajos y el perejil picado y viértelos sobre el pollo.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-sopa-fideos": {
+   "nombre": "Sopa de fideos con caldo de ave",
    "categorias": [
     "cena"
    ],
@@ -1161,18 +1211,45 @@
    "tiempo": 15,
    "ingredientes": [
     {
+     "ing": "caldo-pollo",
+     "cant": 498,
+     "unidad": "ml"
+    },
+    {
+     "ing": "pasta-seca",
+     "cant": 40,
+     "unidad": "g"
+    },
+    {
+     "ing": "ajo",
+     "cant": 5.6,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Calienta el caldo con el ajo pelado.\nCuando hierva, añade los fideos y cuece unos 10 min.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-pizza-atun-fajitas": {
+   "nombre": "Pizza de atún con fajitas",
+   "categorias": [
+    "cena"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
      "ing": "tortilla-maiz",
-     "cant": 2,
-     "unidad": "unidad"
+     "cant": 72,
+     "unidad": "g"
     },
     {
      "ing": "tomate-triturado",
-     "cant": 60,
+     "cant": 121.0,
      "unidad": "g"
     },
     {
      "ing": "atun-natural",
-     "cant": 1,
+     "cant": 2,
      "unidad": "lata"
     },
     {
@@ -1186,8 +1263,114 @@
      "unidad": "al gusto"
     }
    ],
-   "pasos": "Unta la tortilla con tomate, reparte el atún y el queso rallado y hornea 8-10 min a 200 °C.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Calienta la tortilla a fuego medio hasta que esté caliente y algo crujiente, sin tostarse.\nEcha el tomate, el atún, el queso y orégano. Cuando el queso se funda, listo.",
+   "notas": "Tortillas de maíz integrales (Mercadona), 36 g por persona. Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-judias-patatas": {
+   "nombre": "Judías verdes con patatas",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 20,
+   "ingredientes": [
+    {
+     "ing": "judias-verdes",
+     "cant": 400,
+     "unidad": "g"
+    },
+    {
+     "ing": "ajo",
+     "cant": 5.6,
+     "unidad": "g"
+    },
+    {
+     "ing": "patata",
+     "cant": 225.0,
+     "unidad": "g"
+    },
+    {
+     "ing": "pimenton",
+     "cant": 0,
+     "unidad": "al gusto"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Corta las judías en trozos iguales y las patatas del mismo tamaño.\nCúbrelas con agua, sala y hierve 15 min. Escurre.\nSaltea el ajo 1 min en aceite, añade pimentón de la Vera 30 s y mezcla con las judías y patatas.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-crema-calabacin-cremosa": {
+   "nombre": "Crema de calabacín cremosa",
+   "categorias": [
+    "primero"
+   ],
+   "raciones": 2,
+   "tiempo": 30,
+   "ingredientes": [
+    {
+     "ing": "calabacin",
+     "cant": 236,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 84,
+     "unidad": "g"
+    },
+    {
+     "ing": "patata",
+     "cant": 150,
+     "unidad": "g"
+    },
+    {
+     "ing": "caldo-verduras",
+     "cant": 498,
+     "unidad": "ml"
+    },
+    {
+     "ing": "leche-desnatada",
+     "cant": 245.0,
+     "unidad": "ml"
+    },
+    {
+     "ing": "aceite-oliva",
+     "cant": 0,
+     "unidad": "al gusto"
+    }
+   ],
+   "pasos": "Pela la cebolla en juliana y la patata en dados y sofríelas 5 min con un poco de AOVE.\nAñade el calabacín troceado y cocina 5 min más. Sala.\nCubre con caldo de verduras (o agua caliente) y cuece 20 min tapado.\nRetira del fuego, añade la leche (o un quesito) y tritura.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
+  },
+  "m1-salmon-cebolla": {
+   "nombre": "Salmón con cebolla y limón",
+   "categorias": [
+    "segundo"
+   ],
+   "raciones": 2,
+   "tiempo": 10,
+   "ingredientes": [
+    {
+     "ing": "salmon",
+     "cant": 200,
+     "unidad": "g"
+    },
+    {
+     "ing": "limon",
+     "cant": 12,
+     "unidad": "g"
+    },
+    {
+     "ing": "cebolla",
+     "cant": 28,
+     "unidad": "g"
+    }
+   ],
+   "pasos": "Corta la cebolla en láminas y ponla en un bol apto para microondas.\nSalpimienta el salmón y ponlo encima.\nRiega con zumo de limón, tapa y cocina 4-5 min en el microondas.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   },
   "m1-tortilla-queso": {
    "nombre": "Tortilla francesa de queso",
@@ -1206,52 +1389,10 @@
      "ing": "queso-tierno",
      "cant": 30,
      "unidad": "g"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 5,
-     "unidad": "g"
     }
    ],
-   "pasos": "Bate los huevos, cuaja la tortilla y rellénala con el queso.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
-  },
-  "m1-crema-calabacin-cremosa": {
-   "nombre": "Crema de calabacín cremosa",
-   "categorias": [
-    "primero"
-   ],
-   "raciones": 2,
-   "tiempo": 25,
-   "ingredientes": [
-    {
-     "ing": "calabacin",
-     "cant": 2,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "patata",
-     "cant": 150,
-     "unidad": "g"
-    },
-    {
-     "ing": "cebolla",
-     "cant": 0.5,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "quesito",
-     "cant": 2,
-     "unidad": "unidad"
-    },
-    {
-     "ing": "aceite-oliva",
-     "cant": 10,
-     "unidad": "g"
-    }
-   ],
-   "pasos": "Pocha la cebolla, añade el calabacín y la patata, cubre con agua y cuece 15 min.\nTritura con los quesitos.",
-   "notas": "Plan nutricional Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas."
+   "pasos": "Bate los huevos, sazona y añade el queso en tiras o trocitos.\nCuaja en una sartén antiadherente por ambos lados.",
+   "notas": "Recetas Menú 1 (Eva Saldaña, Nova Salud). Cantidades para 2 personas (el plan las da por persona). Cuenta 15-20 g de AOVE al día por persona para cocinar."
   }
  },
  "menus": {

@@ -681,7 +681,7 @@ async function applySeeds(){if(S.seedBusy||S.seedDone||!S.gotIng||!S.gotRec||!db
       status('Añadiendo recetas y menú…');
       const byName={};Object.values(S.ing).forEach(i=>{byName[norm(i.nombre)]=i.id});const map={};
       for(const [id,i] of Object.entries(sd.ingredientes||{})){if(S.ing[id]){map[id]=id;continue}const ex=byName[norm(i.nombre)];if(ex){map[id]=ex;continue}await db.doc('ingredientes/'+id).set(i);map[id]=id}
-      for(const [id,rc] of Object.entries(sd.recetas||{})){if(S.rec[id])continue;await db.doc('recetas/'+id).set({...rc,ingredientes:rc.ingredientes.map(l=>({...l,ing:map[l.ing]||l.ing})),actualizado:Date.now()})}
+      for(const [id,rc] of Object.entries(sd.recetas||{})){if(S.rec[id]&&!sd.reemplazar)continue;await db.doc('recetas/'+id).set({...rc,ingredientes:rc.ingredientes.map(l=>({...l,ing:map[l.ing]||l.ing})),actualizado:Date.now()})}
       for(const [wk,dias] of Object.entries(sd.menus||{})){const s=await db.doc('menu/'+wk).get();const cur=(s.exists&&s.data().dias)||{};const next={...cur};
         for(const [dk,d] of Object.entries(dias))next[dk]={...(cur[dk]||{}),...d};await db.doc('menu/'+wk).set({dias:next,actualizado:Date.now()})}
       applied=[...applied,sd.id];await db.doc('config/seeds').set({aplicados:applied,actualizado:Date.now()});status('Sincronizado')}
