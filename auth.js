@@ -23,6 +23,7 @@
     const sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     window.islaSB = sb;
     let done = false;
+    let recovering = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search);
     const go = async () => {
       if (done) return; done = true;
       const { data: m, error } = await sb.from('miembros').select('email').limit(1);
@@ -34,9 +35,35 @@
       hide(); resolve(window.islaDB(sb));
     };
 
+    // Formulario para poner una contraseña nueva (al llegar desde el correo de recuperación)
+    const newPass = () => {
+      const o = overlay(shell(`<h2>Nueva contraseña</h2><p class="mut">Escribe la contraseña nueva para tu cuenta de ISLA.</p>
+        <form id="np-f"><label class="lbl" for="np-1">Contraseña nueva</label><input class="f" id="np-1" type="password" autocomplete="new-password" minlength="6" required>
+        <label class="lbl" for="np-2">Repítela</label><input class="f" id="np-2" type="password" autocomplete="new-password" minlength="6" required>
+        <div class="lg-msg mut" role="status"></div>
+        <button class="btn co" style="width:100%;margin-top:14px">Guardar y entrar</button></form>`));
+      const f = o.querySelector('#np-f'), a = o.querySelector('#np-1'), b = o.querySelector('#np-2'), m = o.querySelector('.lg-msg');
+      const say = (t, err) => { m.textContent = t; m.className = 'lg-msg ' + (err ? 'err' : 'mut'); };
+      f.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (a.value.length < 6) { say('Tiene que tener al menos 6 caracteres.', true); return; }
+        if (a.value !== b.value) { say('Las dos contraseñas no coinciden.', true); return; }
+        say('Guardando…');
+        const { error } = await sb.auth.updateUser({ password: a.value });
+        if (error) { say(/different/i.test(error.message) ? 'Tiene que ser distinta de la anterior.' : 'No se pudo cambiar: ' + error.message, true); return; }
+        recovering = false; history.replaceState(null, '', location.pathname); go();
+      });
+      setTimeout(() => a.focus(), 50);
+    };
+
+    sb.auth.onAuthStateChange((ev, session) => {
+      if (ev === 'PASSWORD_RECOVERY') { recovering = true; newPass(); return; }
+      if (session && !recovering) go();
+    });
     const { data } = await sb.auth.getSession();
+    if (recovering && data && data.session) { newPass(); return; }
+    if (recovering) return; // el evento PASSWORD_RECOVERY mostrará el formulario
     if (data && data.session) { go(); return; }
-    sb.auth.onAuthStateChange((_e, session) => { if (session) go(); });
 
     const form = (msg, isErr) => {
       const o = overlay(shell(`<h2>Hola</h2><p class="mut">Entra con tu correo para ver vuestra ISLA.</p>
@@ -44,7 +71,8 @@
         <label class="lbl" for="lg-p">Contraseña</label><input class="f" id="lg-p" type="password" autocomplete="current-password" minlength="6" required>
         <div class="lg-msg ${isErr ? 'err' : 'mut'}" role="status">${esc(msg || '')}</div>
         <button class="btn co" style="width:100%;margin-top:14px">Entrar</button>
-        <button type="button" class="btn ghost" id="lg-new" style="width:100%;margin-top:8px">Es la primera vez: crear mi cuenta</button></form>`));
+        <button type="button" class="btn ghost" id="lg-new" style="width:100%;margin-top:8px">Es la primera vez: crear mi cuenta</button>
+        <button type="button" class="btn ghost" id="lg-fgt" style="width:100%;margin-top:8px;border:0">¿Has olvidado la contraseña?</button></form>`));
       const f = o.querySelector('#lg-f'), em = o.querySelector('#lg-e'), pw = o.querySelector('#lg-p'), m = o.querySelector('.lg-msg');
       const say = (t, err) => { m.textContent = t; m.className = 'lg-msg ' + (err ? 'err' : 'mut'); };
       f.addEventListener('submit', async e => {
@@ -59,10 +87,20 @@
         if (error) { say(/registered/i.test(error.message) ? 'Ese correo ya tiene cuenta: pulsa Entrar.' : error.message, true); return; }
         if (!r.session) say('Te hemos enviado un correo para confirmar la cuenta. Ábrelo y después entra aquí.');
       });
+      o.querySelector('#lg-fgt').addEventListener('click', async () => {
+        const mail = em.value.trim();
+        if (!mail) { say('Escribe primero tu correo y vuelve a pulsar «¿Has olvidado la contraseña?».', true); em.focus(); return; }
+        say('Enviando correo…');
+        const { error } = await sb.auth.resetPasswordForEmail(mail, { redirectTo: location.origin + location.pathname });
+        if (error) { say(/rate|seconds/i.test(error.message) ? 'Espera un momento antes de pedir otro correo.' : 'No se pudo enviar: ' + error.message, true); return; }
+        say('Te hemos enviado un correo a ' + mail + '. Abre el enlace desde este dispositivo para poner una contraseña nueva.');
+      });
       setTimeout(() => em.focus(), 50);
     };
     form();
   });
 
+  // Cambiar la contraseña estando dentro de la app
+  window.islaChangePassword = async pw => { const { error } = await window.islaSB.auth.updateUser({ password: pw }); return error ? error.message : ''; };
   window.islaLogout = async () => { try { await window.islaSB.auth.signOut(); } catch (e) {} location.reload(); };
 })();

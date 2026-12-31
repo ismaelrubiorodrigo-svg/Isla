@@ -659,10 +659,19 @@ async function openAcct(){
   S.sheet={mode:'acct'};
   show(`<div class="ph"><button class="btn ico" data-a="close" aria-label="Cerrar">✕</button></div><h2>Cuenta</h2>
   <div class="box"><span class="mut sm">Has entrado como</span><div style="font-weight:600;margin-top:2px">${esc(email)}</div><button class="btn ghost" data-a="logout" style="margin-top:12px">Cerrar sesión</button></div>
+  <h3 style="font-size:18px;margin-top:22px">Cambiar contraseña</h3>
+  <form id="pw-f"><input class="f" id="pw-1" type="password" autocomplete="new-password" minlength="6" placeholder="Contraseña nueva" required>
+  <input class="f" id="pw-2" type="password" autocomplete="new-password" minlength="6" placeholder="Repítela" required style="margin-top:8px">
+  <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn co">Guardar contraseña</button><span id="pw-m" class="mut sm" role="status"></span></div></form>
   <h3 style="font-size:18px;margin-top:22px">Importar datos</h3><p class="mut sm">Pega aquí el texto de “Exportar datos” de la ISLA antigua (Despensa → Exportar datos). Lo que ya exista con el mismo nombre se sobrescribe.</p>
   <textarea class="f" id="imp-t" style="min-height:160px;font:12px/1.4 ui-monospace,monospace" placeholder='{"version":1,"docs":{…}}'></textarea>
   <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn co" data-a="imp">Importar</button><span id="imp-m" class="mut sm"></span></div>
   <h3 style="font-size:18px;margin-top:22px">Copia de seguridad</h3><p class="mut sm">Despensa → Exportar datos genera una copia completa que puedes guardar donde quieras.</p>`);
+  const pf=$('#pw-f');if(pf)pf.addEventListener('submit',async e=>{e.preventDefault();const a=$('#pw-1').value,b=$('#pw-2').value,m=$('#pw-m');
+    if(a.length<6){m.textContent='Mínimo 6 caracteres.';m.className='err sm';return}
+    if(a!==b){m.textContent='No coinciden.';m.className='err sm';return}
+    m.textContent='Guardando…';m.className='mut sm';const er=await window.islaChangePassword(a);
+    if(er){m.textContent=/different/i.test(er)?'Tiene que ser distinta de la actual.':'No se pudo: '+er;m.className='err sm'}else{m.textContent='Contraseña cambiada ✓';m.className='mut sm';pf.reset()}});
 }
 async function doImport(){
   const m=$('#imp-m');let j;try{j=JSON.parse($('#imp-t').value)}catch(e){m.textContent='El texto no es válido. Copia la exportación completa.';return}
