@@ -1,0 +1,137 @@
+{
+ "id": "compra-unidades-v1",
+ "ingredientes": {},
+ "recetas": {},
+ "menus": {},
+ "ingredientesPatch": {
+  "aceitunas-negras": {
+   "unidades": {
+    "bote": 150
+   },
+   "compra": "bote"
+  },
+  "ajo": {
+   "compra": "cabeza"
+  },
+  "arroz-integral": {
+   "compra": "paquete"
+  },
+  "atun-natural": {
+   "compra": "lata"
+  },
+  "biscotes-integrales": {
+   "unidades": {
+    "paquete": 270
+   },
+   "compra": "paquete"
+  },
+  "caldo-pollo": {
+   "compra": "brik"
+  },
+  "caldo-verduras": {
+   "compra": "brik"
+  },
+  "copos-de-avena": {
+   "unidades": {
+    "paquete": 500
+   },
+   "compra": "paquete"
+  },
+  "frutos-secos-mix": {
+   "unidades": {
+    "bolsa": 200
+   },
+   "compra": "bolsa"
+  },
+  "garbanzos-secos": {
+   "compra": "paquete"
+  },
+  "lentejas-secas": {
+   "compra": "paquete"
+  },
+  "hummus": {
+   "compra": "tarrina"
+  },
+  "jamon-serrano": {
+   "unidades": {
+    "sobre": 80
+   },
+   "compra": "sobre"
+  },
+  "jamon-cocido": {
+   "unidades": {
+    "paquete": 150
+   },
+   "compra": "paquete"
+  },
+  "leche-desnatada": {
+   "unidades": {
+    "brik": 1000
+   },
+   "compra": "brik"
+  },
+  "lechuga": {
+   "compra": "unidad"
+  },
+  "lubina": {
+   "compra": "filete"
+  },
+  "pan-integral": {
+   "unidades": {
+    "barra": 250
+   },
+   "compra": "barra"
+  },
+  "pasta-integral": {
+   "compra": "paquete"
+  },
+  "pasta-seca": {
+   "compra": "paquete"
+  },
+  "perejil": {
+   "compra": "manojo"
+  },
+  "pimiento-piquillo": {
+   "compra": "bote"
+  },
+  "queso-cottage": {
+   "compra": "tarrina"
+  },
+  "queso-rallado": {
+   "unidades": {
+    "bolsa": 100
+   },
+   "compra": "bolsa"
+  },
+  "queso-tierno": {
+   "unidades": {
+    "cuña": 250
+   },
+   "compra": "cuña"
+  },
+  "salsa-tomate": {
+   "compra": "brik"
+  },
+  "tortilla-maiz": {
+   "unidades": {
+    "paquete": 240
+   },
+   "compra": "paquete"
+  },
+  "fruta": {
+   "compra": "unidad"
+  },
+  "aguacate": {
+   "compra": "unidad"
+  },
+  "limon": {
+   "unidades": {
+    "unidad": 30
+   },
+   "compra": "unidad"
+  },
+  "pechuga-de-pollo": {
+   "compra": ""
+  }
+ }
+}

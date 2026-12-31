@@ -373,7 +373,8 @@ function heroMac(m,kc,miss){const parts=[['p','Prot',m.p*4,'#a9d8bb'],['hc','HC'
 function macNums(m){return `<div class="mnum"><span><i class="dot" style="background:var(--p)"></i>Prot <b>${fmt(m.p)} g</b></span><span><i class="dot" style="background:var(--hc)"></i>HC <b>${fmt(m.hc)} g</b></span><span><i class="dot" style="background:var(--g)"></i>Grasa <b>${fmt(m.g)} g</b></span></div>`}
 const dias=()=>(S.menu&&S.menu.dias)||{};
 function shopping(){const m={};const d=dias();for(const[dk]of DAYS)for(const[mk]of MEALS)for(const it of((d[dk]||{})[mk]||[])){const rec=S.rec[it.r];if(!rec)continue;const f=(it.n||COM)/(rec.raciones||COM);for(const l of rec.ingredientes||[]){const e=m[l.ing]||(m[l.ing]={ing:l.ing,u:{},g:0,gOk:true,from:new Set()});e.u[l.unidad]=(e.u[l.unidad]||0)+(+l.cant||0)*f;const gr=grams(l);if(gr==null)e.gOk=false;else e.g+=gr*f;e.from.add(rec.nombre)}}return m}
-function qtyText(e){const ing=S.ing[e.ing]||{};const us=Object.keys(e.u).filter(u=>u!=='al gusto');if(!us.length)return 'al gusto';if(us.length===1)return fq(e.u[us[0]])+' '+us[0];if(e.gOk){const c=ing.compra,cg=c&&ing.unidades&&ing.unidades[c];return cg?'≈ '+fq(Math.ceil(e.g/cg*2)/2)+' '+c:Math.round(e.g)+' '+(ing.base||'g')}return us.map(u=>fq(e.u[u])+' '+u).join(' + ')}
+const plu=(u,n)=>n===1||/s$/.test(u)?u:/[aeiouáéíóúk]$/.test(u)?u+'s':u+'es';
+function qtyText(e){const ing=S.ing[e.ing]||{};const us=Object.keys(e.u).filter(u=>u!=='al gusto');if(!us.length)return 'al gusto';{const c=ing.compra,cg=c&&ing.unidades&&ing.unidades[c];if(e.gOk&&cg&&e.g>0){const n=Math.max(1,Math.ceil(e.g/cg-0.05));const only=us.length===1&&us[0]===c;return n+' '+plu(c,n)+(only?'':' ('+(e.g>=1000?fq(Math.round(e.g/100)/10)+(ing.base==='ml'?' l':' kg'):Math.round(e.g)+' '+(ing.base||'g'))+')')}}if(us.length===1)return fq(e.u[us[0]])+' '+us[0];if(e.gOk){const c=ing.compra,cg=c&&ing.unidades&&ing.unidades[c];return cg?'≈ '+fq(Math.ceil(e.g/cg*2)/2)+' '+c:Math.round(e.g)+' '+(ing.base||'g')}return us.map(u=>fq(e.u[u])+' '+u).join(' + ')}
 
 /* ---------- vistas ---------- */
 function render(){
@@ -709,13 +710,14 @@ async function doImport(){
 
 
 /* ---------- cargas de datos preparadas (seeds/*.json): recetas, ingredientes y menús ---------- */
-const SEEDS=['menu1','menu1-enero'];
+const SEEDS=['menu1','menu1-enero','compra-unidades'];
 async function applySeeds(){if(S.seedBusy||S.seedDone||!S.gotIng||!S.gotRec||!db)return;S.seedBusy=true;
   try{const cfg=await db.doc('config/seeds').get();let applied=(cfg.exists&&cfg.data().aplicados)||[];
     for(const name of SEEDS){const r=await fetch('seeds/'+name+'.json',{cache:'no-store'});if(!r.ok)continue;const sd=await r.json();if(applied.includes(sd.id))continue;
       status('Añadiendo recetas y menú…');
       const byName={};Object.values(S.ing).forEach(i=>{byName[norm(i.nombre)]=i.id});const map={};
       for(const [id,i] of Object.entries(sd.ingredientes||{})){if(S.ing[id]){map[id]=id;continue}const ex=byName[norm(i.nombre)];if(ex){map[id]=ex;continue}await db.doc('ingredientes/'+id).set(i);map[id]=id}
+      for(const [id,pt] of Object.entries(sd.ingredientesPatch||{})){const old=S.ing[id];if(!old)continue;const {id:_x,...rest}=old;await db.doc('ingredientes/'+id).set({...rest,...pt,unidades:{...(old.unidades||{}),...(pt.unidades||{})}})}
       for(const [id,rc] of Object.entries(sd.recetas||{})){if(S.rec[id]&&!sd.reemplazar)continue;await db.doc('recetas/'+id).set({...rc,ingredientes:rc.ingredientes.map(l=>({...l,ing:map[l.ing]||l.ing})),actualizado:Date.now()})}
       for(const [wk,dias] of Object.entries(sd.menus||{})){const s=await db.doc('menu/'+wk).get();const cur=(s.exists&&s.data().dias)||{};const next={...cur};
         for(const [dk,d] of Object.entries(dias))next[dk]=sd.reemplazarMenus?d:{...(cur[dk]||{}),...d};await db.doc('menu/'+wk).set({dias:sd.reemplazarMenus?dias:next,actualizado:Date.now()})}
