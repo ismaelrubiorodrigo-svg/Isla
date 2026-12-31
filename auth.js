@@ -2,7 +2,7 @@
 // Expone window.ISLA_READY: una promesa que se resuelve con la base de datos cuando hay sesión.
 (function () {
   const cfg = window.ISLA_CONFIG || {};
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = s => String((s==null?'':s)).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function overlay(html) {
     let o = document.getElementById('login');
