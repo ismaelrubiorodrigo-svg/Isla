@@ -372,7 +372,11 @@ function heroMac(m,kc,miss){const parts=[['p','Prot',m.p*4,'#a9d8bb'],['hc','HC'
   <div class="hml">${parts.map(([k,l,v,c])=>`<div><i style="background:${c}"></i><span>${l}</span><b>${fmt(m[k],0)} g</b><small>${Math.round(v/e*100)}%</small></div>`).join('')}<p>por persona${miss?' · <span title="Alguna receta no tiene todos los datos">incompleto</span>':''}</p></div></div>`}
 function macNums(m){return `<div class="mnum"><span><i class="dot" style="background:var(--p)"></i>Prot <b>${fmt(m.p)} g</b></span><span><i class="dot" style="background:var(--hc)"></i>HC <b>${fmt(m.hc)} g</b></span><span><i class="dot" style="background:var(--g)"></i>Grasa <b>${fmt(m.g)} g</b></span></div>`}
 const dias=()=>(S.menu&&S.menu.dias)||{};
-function shopping(){const m={};const d=dias();for(const[dk]of DAYS)for(const[mk]of MEALS)for(const it of((d[dk]||{})[mk]||[])){const rec=S.rec[it.r];if(!rec)continue;const f=(it.n||COM)/(rec.raciones||COM);for(const l of rec.ingredientes||[]){const e=m[l.ing]||(m[l.ing]={ing:l.ing,u:{},g:0,gOk:true,from:new Set()});e.u[l.unidad]=(e.u[l.unidad]||0)+(+l.cant||0)*f;const gr=grams(l);if(gr==null)e.gOk=false;else e.g+=gr*f;e.from.add(rec.nombre)}}return m}
+const addW=(wk,n)=>{const x=parseYmd(wk);x.setDate(x.getDate()+n*7);return ymd(x)};
+const menuOf=wk=>wk===S.week?dias():((S.menus||{})[wk]||{});
+const compraOf=wk=>wk===S.week?S.compra:((S.compras||{})[wk]||null);
+function compraWeeks(){const c=S.compra;const ok=[0,1,2,3].map(i=>addW(S.week,i));const sel=((c&&c.semanas)||[S.week]).filter(w=>ok.includes(w));return sel.length?sel.sort():[S.week]}
+function shopping(weeks){const m={};for(const wk of (weeks||[S.week])){const d=menuOf(wk);for(const[dk]of DAYS)for(const[mk]of MEALS)for(const it of((d[dk]||{})[mk]||[])){const rec=S.rec[it.r];if(!rec)continue;const f=(it.n||COM)/(rec.raciones||COM);for(const l of rec.ingredientes||[]){const e=m[l.ing]||(m[l.ing]={ing:l.ing,u:{},g:0,gOk:true,from:new Set()});e.u[l.unidad]=(e.u[l.unidad]||0)+(+l.cant||0)*f;const gr=grams(l);if(gr==null)e.gOk=false;else e.g+=gr*f;e.from.add(rec.nombre)}}}return m}
 const plu=(u,n)=>n===1||/s$/.test(u)?u:/[aeiouáéíóúk]$/.test(u)?u+'s':u+'es';
 function qtyText(e){const ing=S.ing[e.ing]||{};const us=Object.keys(e.u).filter(u=>u!=='al gusto');if(!us.length)return 'al gusto';{const c=ing.compra,cg=c&&ing.unidades&&ing.unidades[c];if(e.gOk&&cg&&e.g>0){const n=Math.max(1,Math.ceil(e.g/cg-0.05));const only=us.length===1&&us[0]===c;return n+' '+plu(c,n)+(only?'':' ('+(e.g>=1000?fq(Math.round(e.g/100)/10)+(ing.base==='ml'?' l':' kg'):Math.round(e.g)+' '+(ing.base||'g'))+')')}}if(us.length===1)return fq(e.u[us[0]])+' '+us[0];if(e.gOk){const c=ing.compra,cg=c&&ing.unidades&&ing.unidades[c];return cg?'≈ '+fq(Math.ceil(e.g/cg*2)/2)+' '+c:Math.round(e.g)+' '+(ing.base||'g')}return us.map(u=>fq(e.u[u])+' '+u).join(' + ')}
 
@@ -414,17 +418,19 @@ function vRecetas(){
   ${rs.length?`<div class="grid">${rs.map(r=>{const m=macros(r);return `<button class="rc" data-a="det" data-id="${esc(r.id)}"><div class="mut sm">${esc((r.categorias||[]).join(' · '))}</div><h3>${esc(r.nombre)}</h3>${m.empty?'<span><span class="tag warn">Sin ingredientes</span></span>':`<div class="k">${fmt(m.per.kcal,0)} <small>kcal/ración</small></div>${macBar(m.per)}${macNums(m.per)}${m.miss.length?'<span><span class="tag warn">Faltan datos</span></span>':''}`}</button>`}).join('')}</div>`:'<div class="empty">No hay recetas con ese filtro.</div>'}`;
 }
 function vCompra(){
-  const m=shopping();const marked=(S.compra&&S.compra.marcados)||{};const extras=(S.compra&&S.compra.extras)||[];
+  const sel=compraWeeks();const m=shopping(sel);const marked=(S.compra&&S.compra.marcados)||{};
+  const extras=[];sel.forEach(w=>(((compraOf(w)||{}).extras)||[]).forEach((x,i)=>extras.push({...x,w,i})));
   const by={};for(const e of Object.values(m)){const s=(S.ing[e.ing]||{}).seccion||'Otros';(by[s]=by[s]||[]).push(e)}
   const mon=parseYmd(S.week);const order=SECC.concat(Object.keys(by).filter(s=>!SECC.includes(s)));
   const n=Object.keys(m).length,done=Object.keys(m).filter(k=>marked[k]).length;
   let html=`<div class="bar"><h2>Lista de la compra</h2><button class="btn ico" data-a="wk" data-d="-7" aria-label="Semana anterior">‹</button><button class="btn ico" data-a="wk" data-d="7" aria-label="Semana siguiente">›</button><button class="btn pri" data-a="copy">Copiar</button></div>
-  <p class="mut" style="margin-top:-8px">Semana del ${esc(mon.toLocaleDateString('es-ES',{day:'numeric',month:'long'}))} · ${done} de ${n} cogidos</p>`;
-  if(!S.menuOk||!S.compraOk)return html+'<p class="mut">Cargando…</p>';
-  if(!n)html+='<div class="empty">El menú de esta semana está vacío. Añade platos en Menú y la lista se genera sola.</div>';
+  <p class="mut" style="margin-top:-8px">Elige de qué semanas quieres hacer la compra; se suma todo (2 raciones por plato). ${done} de ${n} cogidos.</p>
+  <div class="chips" role="group" aria-label="Semanas de la compra">${[0,1,2,3].map(i=>{const w=addW(S.week,i),d=parseYmd(w),on=sel.includes(w);return `<button class="chip${on?' on':''}" data-a="cwk" data-w="${w}" aria-pressed="${on}">${w===curWeek()?'Esta semana':'Semana del '+esc(d.getDate()+' '+d.toLocaleDateString('es-ES',{month:'short'}).replace('.',''))}</button>`}).join('')}</div>`;
+  if(!S.menuOk||!S.compraOk||sel.some(w=>w!==S.week&&!(S.menusOk||{})[w]))return html+'<p class="mut">Cargando…</p>';
+  if(!n)html+=`<div class="empty">${sel.length>1?'Los menús de estas semanas están vacíos':'El menú de esta semana está vacío'}. Añade platos en Menú y la lista se genera sola.</div>`;
   for(const s of order){const es=by[s];if(!es)continue;es.sort((a,b)=>((S.ing[a.ing]||{}).nombre||'').localeCompare((S.ing[b.ing]||{}).nombre||'','es'));
     html+=`<div class="sec"><h3>${esc(s)}</h3>${es.map(e=>`<label class="it${marked[e.ing]?' ok':''}"><input type="checkbox" data-a="chk" data-k="${esc(e.ing)}"${marked[e.ing]?' checked':''}><span><span class="nm">${esc((S.ing[e.ing]||{}).nombre||e.ing)}</span><span class="from">${esc([...e.from].join(', '))}</span></span><span class="q">${esc(qtyText(e))}</span></label>`).join('')}</div>`}
-  html+=`<div class="sec"><h3>Otras cosas</h3>${extras.map((x,i)=>`<div class="it${x.ok?' ok':''}"><input type="checkbox" data-a="xchk" data-i="${i}"${x.ok?' checked':''} aria-label="Cogido"><span class="nm">${esc(x.t)}</span><button class="x" data-a="xrm" data-i="${i}" aria-label="Quitar">✕</button></div>`).join('')}
+  html+=`<div class="sec"><h3>Otras cosas</h3>${extras.map(x=>`<div class="it${x.ok?' ok':''}"><input type="checkbox" data-a="xchk" data-w="${x.w}" data-i="${x.i}"${x.ok?' checked':''} aria-label="Cogido"><span class="nm">${esc(x.t)}</span><button class="x" data-a="xrm" data-w="${x.w}" data-i="${x.i}" aria-label="Quitar">✕</button></div>`).join('')}
   <form id="xf" style="display:flex;gap:8px;margin-top:10px"><input class="f" id="xt" placeholder="Añadir algo (papel de cocina, café…)"><button class="btn pri">Añadir</button></form></div>
   ${done||extras.some(x=>x.ok)?'<button class="btn ghost" data-a="clr">Desmarcar todo</button>':''}`;
   return html;
@@ -781,6 +787,7 @@ function openIng(id){
 async function w(fn,msg){if(!db){status('Sin conexión: no se puede guardar');return false}try{await fn();return true}catch(e){status(msg||'No se pudo guardar');console.error(e);return false}}
 function setMenu(next){if(!S.menuOk)return;S.menu={dias:next};render();w(()=>db.doc('menu/'+S.week).set({dias:next,actualizado:Date.now()}))}
 function setCompra(next){if(!S.compraOk)return;S.compra=next;render();w(()=>db.doc('compra/'+S.week).set(next))}
+function setCompraW(wk,next){if(wk===S.week)return setCompra(next);S.compras=S.compras||{};S.compras[wk]=next;render();w(()=>db.doc('compra/'+wk).set(next))}
 async function saveRecipe(){
   const err=$('#e-err');err.textContent='';const nombre=$('#e-n').value.trim();if(!nombre){err.textContent='Ponle un nombre.';return}
   const cats=[...document.querySelectorAll('#e-c .chip.on')].map(b=>b.dataset.c);
@@ -849,11 +856,12 @@ document.addEventListener('click',e=>{
   else if(a==='arow'){$('#e-rows').insertAdjacentHTML('beforeend',rowHtml(null));$('#e-rows .er:last-child .rn').focus()}
   else if(a==='rrow')b.closest('.er').remove();
   else if(a==='rm'){const d=clone(dias());const s=((d[b.dataset.dk]||{})[b.dataset.mk]||[]);s.splice(+b.dataset.j,1);setMenu(d)}
-  else if(a==='xrm'){const c=clone(S.compra||{});c.extras=(c.extras||[]).filter((_,i)=>i!==+b.dataset.i);setCompra(c)}
-  else if(a==='clr')setCompra({marcados:{},extras:((S.compra&&S.compra.extras)||[]).filter(x=>!x.ok)});
+  else if(a==='xrm'){const wk=b.dataset.w||S.week;const c=clone(compraOf(wk)||{});c.extras=(c.extras||[]).filter((_,i)=>i!==+b.dataset.i);setCompraW(wk,c)}
+  else if(a==='cwk'){const cur=compraWeeks();const wk=b.dataset.w;let nx=cur.includes(wk)?cur.filter(x=>x!==wk):[...cur,wk];if(!nx.length)return;const c=clone(S.compra||{});c.semanas=nx.sort();setCompra(c)}
+  else if(a==='clr'){const sel=compraWeeks();sel.forEach(wk=>{if(wk===S.week)return;const c=clone(compraOf(wk)||{});if((c.extras||[]).some(x=>x.ok)){c.extras=c.extras.filter(x=>!x.ok);setCompraW(wk,c)}});setCompra({...(S.compra||{}),marcados:{},extras:((S.compra&&S.compra.extras)||[]).filter(x=>!x.ok)})}
   else if(a==='delr'){if(b.dataset.c==='1'){const id=b.dataset.id;w(()=>db.doc('recetas/'+id).delete()).then(ok=>{if(ok){delete S.rec[id];closeSheet();render()}})}else{b.dataset.c='1';b.textContent='Pulsa otra vez para borrarla'}}
   else if(a==='deli'){if(b.dataset.c==='1'){const id=b.dataset.id;w(()=>db.doc('ingredientes/'+id).delete()).then(ok=>{if(ok){delete S.ing[id];closeSheet();render()}})}else{b.dataset.c='1';b.textContent='Pulsa otra vez para borrarlo'}}
-  else if(a==='copy'){const m=shopping();const mk=(S.compra&&S.compra.marcados)||{};const t=Object.values(m).filter(e=>!mk[e.ing]).map(e=>'- '+((S.ing[e.ing]||{}).nombre||e.ing)+': '+qtyText(e)).concat(((S.compra&&S.compra.extras)||[]).filter(x=>!x.ok).map(x=>'- '+x.t)).join('\n');navigator.clipboard.writeText('Compra ISLA\n'+t).then(()=>{b.textContent='¡Copiada!';setTimeout(()=>{b.textContent='Copiar'},1600)},()=>{b.textContent='No se pudo copiar'})}
+  else if(a==='copy'){const sel=compraWeeks();const m=shopping(sel);const mk=(S.compra&&S.compra.marcados)||{};const t=Object.values(m).filter(e=>!mk[e.ing]).map(e=>'- '+((S.ing[e.ing]||{}).nombre||e.ing)+': '+qtyText(e)).concat([].concat(...sel.map(wk=>((compraOf(wk)||{}).extras)||[])).filter(x=>!x.ok).map(x=>'- '+x.t)).join('\n');navigator.clipboard.writeText('Compra ISLA\n'+t).then(()=>{b.textContent='¡Copiada!';setTimeout(()=>{b.textContent='Copiar'},1600)},()=>{b.textContent='No se pudo copiar'})}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet)closeSheet();if(e.key==='Enter'&&e.target.matches('tr.row'))openIng(e.target.dataset.id)});
 document.addEventListener('change',e=>{const t=e.target;
@@ -862,7 +870,7 @@ document.addEventListener('change',e=>{const t=e.target;
   else if(t.dataset.a==='tchk')toggleTask(t.dataset.k,t.checked);
   else if(t.id==='t-a')$('#t-ew').hidden=t.value!=='alternar';
   else if(t.id==='t-f'){const pu=t.value==='puntual';$('#t-pw').hidden=!pu;$('#t-rw').hidden=pu;$('#t-el').textContent=pu?'Le toca a':'Esta semana le toca a'}
-  else if(t.dataset.a==='xchk'){const c=clone(S.compra||{});c.extras[+t.dataset.i].ok=t.checked;setCompra(c)}
+  else if(t.dataset.a==='xchk'){const wk=t.dataset.w||S.week;const c=clone(compraOf(wk)||{});c.extras[+t.dataset.i].ok=t.checked;setCompraW(wk,c)}
 });
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='rq'){S.q=t.value;const p=t.selectionStart;render();const n=$('#rq');n.focus();n.setSelectionRange(p,p)}
@@ -878,7 +886,11 @@ const off=u=>{if(typeof u==='function')u()};
 function subWeek(){if(!db)return;unsubW.forEach(off);S.menuOk=S.compraOk=S.hechasOk=false;S.menu=S.compra=null;S.hechas={};const wk=S.week;
   unsubW=[db.doc('menu/'+wk).onSnapshot(s=>{if(wk!==S.week)return;S.menu=s.exists?s.data():null;S.menuOk=true;render()},()=>status('Error al leer el menú')),
           db.doc('compra/'+wk).onSnapshot(s=>{if(wk!==S.week)return;S.compra=s.exists?s.data():null;S.compraOk=true;render()},()=>status('Error al leer la compra')),
-          db.doc('tareasHechas/'+wk).onSnapshot(s=>{if(wk!==S.week)return;S.hechas=(s.exists&&s.data().hechas)||{};S.hechasOk=true;render()},()=>status('Error al leer las tareas hechas'))]}
+          db.doc('tareasHechas/'+wk).onSnapshot(s=>{if(wk!==S.week)return;S.hechas=(s.exists&&s.data().hechas)||{};S.hechasOk=true;render()},()=>status('Error al leer las tareas hechas'))];
+  S.menus={};S.menusOk={};S.compras={};
+  for(const i of [1,2,3]){const w2=addW(wk,i);
+    unsubW.push(db.doc('menu/'+w2).onSnapshot(s=>{if(wk!==S.week)return;S.menus[w2]=(s.exists&&s.data().dias)||{};S.menusOk[w2]=true;if(S.view==='compra')render()},()=>{}));
+    unsubW.push(db.doc('compra/'+w2).onSnapshot(s=>{if(wk!==S.week)return;S.compras[w2]=s.exists?s.data():null;if(S.view==='compra')render()},()=>{}))}}
 route();
 setInterval(()=>{const c=document.querySelector('.clock');if(c){const n=new Date();c.textContent=pad(n.getHours())+':'+pad(n.getMinutes())}},10000);
 let lastMin=-1;setInterval(()=>{const n=new Date(),m=n.getHours()*60+n.getMinutes();if(m===lastMin)return;lastMin=m;
