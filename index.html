@@ -2,6 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>
+/* Diagnóstico: si algo falla al cargar, se muestra el error en pantalla en vez de quedarse en blanco */
+(function(){var shown={};function box(){var b=document.getElementById('isla-err');if(!b){b=document.createElement('div');b.id='isla-err';b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99;background:#fff3f0;color:#7a2318;border:1px solid #e0a59b;border-radius:12px;padding:10px 12px;font:13px/1.4 -apple-system,system-ui,sans-serif;max-height:40vh;overflow:auto;box-shadow:0 4px 18px rgba(0,0,0,.15)';b.innerHTML='<b>ISLA no ha podido cargar del todo.</b> Haz una captura de esto y pásasela a Claude.<div id="isla-err-l" style="margin-top:6px;white-space:pre-wrap;word-break:break-word"></div><button onclick="location.reload()" style="margin-top:8px;padding:6px 12px;border-radius:8px;border:1px solid #c98a80;background:#fff">Recargar</button>';(document.body||document.documentElement).appendChild(b)}return document.getElementById('isla-err-l')}
+function add(t){t=String(t||'Error desconocido');if(shown[t])return;shown[t]=1;var go=function(){box().textContent+=(box().textContent?'\n':'')+t};if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
+window.addEventListener('error',function(e){add((e.message||'Error')+(e.filename?' · '+e.filename.split('/').pop()+':'+e.lineno:''))});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;add('Promesa: '+(r&&(r.message||r)||'sin detalle'))});
+setTimeout(function(){var st=document.getElementById('status');var login=document.getElementById('login');if(st&&/Conectando/.test(st.textContent)&&!login)add('Sigue en «Conectando…» después de 25 s. Navegador: '+navigator.userAgent)},25000);
+window.islaDiag=add})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ISLA</title>
 <meta name="theme-color" content="#2d5a43">

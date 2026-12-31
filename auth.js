@@ -20,7 +20,9 @@
       overlay(shell(`<h2>Falta la configuración</h2><p class="mut">Rellena <b>config.js</b> con la URL y la clave pública (anon) de tu proyecto de Supabase.</p>`));
       return;
     }
-    const sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    const sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true,
+      // Sin bloqueo entre pestañas (Web Locks): en algunos Safari se quedaba esperando y la app no terminaba de cargar.
+      lock: function (_name, _timeout, fn) { return fn(); } } });
     window.islaSB = sb;
     let done = false;
     let recovering = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search);
