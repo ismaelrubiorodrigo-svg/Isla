@@ -1,0 +1,486 @@
+{
+ "id": "menu1-enero-v1",
+ "reemplazarMenus": true,
+ "ingredientes": {},
+ "recetas": {},
+ "menus": {
+  "2027-01-04": {
+   "lun": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-pure-calabaza",
+      "n": 2
+     },
+     {
+      "r": "m1-lomo-pimientos",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-tomate",
+      "n": 2
+     },
+     {
+      "r": "m1-tortilla-calabacin-jamon",
+      "n": 2
+     }
+    ]
+   },
+   "mar": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-aguacate",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-ensalada-lechuga",
+      "n": 2
+     },
+     {
+      "r": "m1-noquis-tomate-huevo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-merluza-horno",
+      "n": 2
+     }
+    ]
+   },
+   "mie": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-ensalada-lechuga",
+      "n": 2
+     },
+     {
+      "r": "m1-garbanzos-pimientos-huevo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-caldo-pollo",
+      "n": 2
+     },
+     {
+      "r": "m1-tosta-aguacate-huevo",
+      "n": 2
+     }
+    ]
+   },
+   "jue": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-jamon",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-ensalada-lechuga",
+      "n": 2
+     },
+     {
+      "r": "m1-arroz-cubana",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-murciana",
+      "n": 2
+     }
+    ]
+   },
+   "vie": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-pasta-bolonesa",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-caldo-pollo",
+      "n": 2
+     },
+     {
+      "r": "m1-lubina-pimientos-calabacin",
+      "n": 2
+     }
+    ]
+   },
+   "sab": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-huevo",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-lentejas-verduras",
+      "n": 2
+     },
+     {
+      "r": "m1-pollo-ajillo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-sopa-fideos",
+      "n": 2
+     },
+     {
+      "r": "m1-pizza-atun-fajitas",
+      "n": 2
+     }
+    ]
+   },
+   "dom": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-judias-patatas",
+      "n": 2
+     },
+     {
+      "r": "m1-salmon-cebolla",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-tomate",
+      "n": 2
+     },
+     {
+      "r": "m1-tortilla-queso",
+      "n": 2
+     }
+    ]
+   }
+  },
+  "2027-01-11": {
+   "lun": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-pure-calabaza",
+      "n": 2
+     },
+     {
+      "r": "m1-lomo-pimientos",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-tomate",
+      "n": 2
+     },
+     {
+      "r": "m1-tortilla-calabacin-jamon",
+      "n": 2
+     }
+    ]
+   },
+   "mar": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-ensalada-lechuga",
+      "n": 2
+     },
+     {
+      "r": "m1-noquis-tomate-huevo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-merluza-horno",
+      "n": 2
+     }
+    ]
+   },
+   "mie": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-queso-crema",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-ensalada-garbanzos-atun-huevo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-caldo-pollo",
+      "n": 2
+     },
+     {
+      "r": "m1-tosta-aguacate-huevo",
+      "n": 2
+     }
+    ]
+   },
+   "jue": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-arroz-verduras-pollo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-murciana",
+      "n": 2
+     }
+    ]
+   },
+   "vie": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-hummus",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-pasta-bolonesa",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-caldo-pollo",
+      "n": 2
+     },
+     {
+      "r": "m1-gambas-verduras",
+      "n": 2
+     }
+    ]
+   },
+   "sab": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-yogur-avena",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-lentejas-verduras",
+      "n": 2
+     },
+     {
+      "r": "m1-pollo-ajillo",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-sopa-fideos",
+      "n": 2
+     },
+     {
+      "r": "m1-pizza-atun-fajitas",
+      "n": 2
+     }
+    ]
+   },
+   "dom": {
+    "desayuno": [
+     {
+      "r": "m1-cafe-biscotes",
+      "n": 2
+     },
+     {
+      "r": "m1-tostada-cottage",
+      "n": 2
+     }
+    ],
+    "comida": [
+     {
+      "r": "m1-crema-calabacin-cremosa",
+      "n": 2
+     },
+     {
+      "r": "m1-salmon-cebolla",
+      "n": 2
+     },
+     {
+      "r": "m1-fruta",
+      "n": 2
+     }
+    ],
+    "cena": [
+     {
+      "r": "m1-ensalada-tomate",
+      "n": 2
+     },
+     {
+      "r": "m1-tortilla-queso",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "compra": {
+  "2027-01-04": {
+   "marcados": {},
+   "extras": []
+  },
+  "2027-01-11": {
+   "marcados": {},
+   "extras": []
+  }
+ }
+}

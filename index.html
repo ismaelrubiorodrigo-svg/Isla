@@ -709,7 +709,7 @@ async function doImport(){
 
 
 /* ---------- cargas de datos preparadas (seeds/*.json): recetas, ingredientes y menús ---------- */
-const SEEDS=['menu1'];
+const SEEDS=['menu1','menu1-enero'];
 async function applySeeds(){if(S.seedBusy||S.seedDone||!S.gotIng||!S.gotRec||!db)return;S.seedBusy=true;
   try{const cfg=await db.doc('config/seeds').get();let applied=(cfg.exists&&cfg.data().aplicados)||[];
     for(const name of SEEDS){const r=await fetch('seeds/'+name+'.json',{cache:'no-store'});if(!r.ok)continue;const sd=await r.json();if(applied.includes(sd.id))continue;
@@ -718,7 +718,8 @@ async function applySeeds(){if(S.seedBusy||S.seedDone||!S.gotIng||!S.gotRec||!db
       for(const [id,i] of Object.entries(sd.ingredientes||{})){if(S.ing[id]){map[id]=id;continue}const ex=byName[norm(i.nombre)];if(ex){map[id]=ex;continue}await db.doc('ingredientes/'+id).set(i);map[id]=id}
       for(const [id,rc] of Object.entries(sd.recetas||{})){if(S.rec[id]&&!sd.reemplazar)continue;await db.doc('recetas/'+id).set({...rc,ingredientes:rc.ingredientes.map(l=>({...l,ing:map[l.ing]||l.ing})),actualizado:Date.now()})}
       for(const [wk,dias] of Object.entries(sd.menus||{})){const s=await db.doc('menu/'+wk).get();const cur=(s.exists&&s.data().dias)||{};const next={...cur};
-        for(const [dk,d] of Object.entries(dias))next[dk]={...(cur[dk]||{}),...d};await db.doc('menu/'+wk).set({dias:next,actualizado:Date.now()})}
+        for(const [dk,d] of Object.entries(dias))next[dk]=sd.reemplazarMenus?d:{...(cur[dk]||{}),...d};await db.doc('menu/'+wk).set({dias:sd.reemplazarMenus?dias:next,actualizado:Date.now()})}
+      for(const [wk,c] of Object.entries(sd.compra||{}))await db.doc('compra/'+wk).set({...c,actualizado:Date.now()});
       applied=[...applied,sd.id];await db.doc('config/seeds').set({aplicados:applied,actualizado:Date.now()});status('Sincronizado')}
     S.seedDone=true}
   catch(e){console.error('seed',e)}finally{S.seedBusy=false}}
