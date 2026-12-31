@@ -295,7 +295,7 @@ nav a.on{color:var(--green)}
 <script src="db.js"></script>
 <script src="auth.js"></script>
 <script>
-{
+(function(){
 const $=s=>document.querySelector(s);
 const clone=o=>JSON.parse(JSON.stringify((o==null?{}:o)));
 const esc=s=>String((s==null?'':s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -881,7 +881,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view===
   subHab();
   loadWx(true);
 })();
-}
+})();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
