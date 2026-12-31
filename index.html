@@ -272,6 +272,23 @@ tr.row{cursor:pointer}tr.row:hover td{background:var(--hover)}
   .hello h2{font-size:40px}
 }
 
+
+/* cabecera compacta en pantallas anchas: saludo, tiempo y reloj en una sola línea */
+@media(min-width:1000px){
+  header{padding-top:calc(8px + env(safe-area-inset-top))}
+  .hello{flex-wrap:nowrap;align-items:center;gap:20px;margin:2px 0 14px}
+  .hello>div:first-child{min-width:0;flex:1 1 auto}
+  .hello h2{font-size:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hello p{font-size:15px;margin-top:2px}
+  .hrw{flex-wrap:nowrap;align-items:center;gap:22px;flex:none}
+  .wx{gap:2px 10px;padding-bottom:0}
+  .wx-ic{width:36px;height:36px}.wx-t{font-size:36px}
+  .wx-d{font-size:13px}.wx-days{margin-top:4px;gap:12px}.wx-src{display:none}
+  .hr{flex-direction:row;align-items:center;gap:16px}
+  .hr .chips{flex-wrap:nowrap}
+  .clock{font-size:50px;line-height:1}
+}
+@media(min-width:1000px) and (max-width:1099px){.hr{flex-direction:column;align-items:flex-end;gap:6px}.clock{font-size:44px}.hello h2{font-size:30px}}
 </style>
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--navbg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
